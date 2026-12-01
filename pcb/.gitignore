@@ -1,0 +1,44 @@
+# Adapted from:
+# https://github.com/github/gitignore/blob/master/KiCad.gitignore
+
+# Temporary files
+*.bak
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.kicad_prl
+*~
+_autosave-*
+\#auto_saved_files\#
+*.tmp
+fp-info-cache
+
+# Lock files (KiCad holds these while the project is open)
+*.lck
+
+# Local history (KiCad 9 keeps a private git repo here)
+.history/
+
+# Backups and restore copies (git keeps history)
+*-backups/
+_restore_backup_*/
+*_ai_bak.*
+
+# Netlist files (exported from Eeschema)
+*.net
+
+# Autorouter files (exported from Pcbnew)
+*.dsn
+*.ses
+
+# Exported BOM files (bom.csv is hand-maintained and tracked)
+*.xml
+*.tsv
+
+# Generated reports
+report.txt
+*.rpt
+
+# Misc
+*.log
+*.raw
+.svg2shenzhen-cache

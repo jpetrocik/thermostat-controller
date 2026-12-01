@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Thermostat_Custom")(type "KiCad")(uri "$(KIPRJMOD)/Thermostat_Custom.kicad_sym")(options "")(descr "Project custom symbols (AA28F)"))
+)
