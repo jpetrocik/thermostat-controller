@@ -4,11 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with th
 
 ## What this is
 
-The KiCad hardware project for the thermostat-controller repo (firmware lives in `../firmware`; this directory has no build system): a thermostat controller for an old millivolt (thermopile/valve) gas furnace. An ESP32-S3 drives a TFT display with touch and an SCD40 CO2/temperature sensor, and switches the furnace through a solid-state relay. It is powered from a 24VAC transformer.
+The KiCad hardware project for the thermostat-controller repo (firmware lives in `../firmware`; this directory has no build system): a thermostat controller for an old millivolt (thermopile/valve) gas furnace. An ESP32-S3 drives a TFT display with touch and reads an SHT45 temperature/humidity module (on JP7 by cable; the module's onboard 10k resistors are the only I2C pull-ups). It switches the millivolt valve through a solid-state relay; it is millivolt only, with no W/Y/G outputs. It is powered from a 24VAC transformer.
+
 ## Files
 
 - `Thermostat Millivolt.kicad_sch`: the single flat schematic (no hierarchical sheets). This is where most work happens.
-- `Thermostat Millivolt.kicad_pcb`: board layout. It lags the schematic, because the schematic has been reworked since it was last saved. Re-sync with "Update PCB from Schematic" before layout work.
+- `Thermostat Millivolt.kicad_pcb`: board layout. Its parts match the schematic. After any schematic change, re-sync with "Update PCB from Schematic" before layout work.
 - `Thermostat Millivolt.pretty/`: project footprint library (`fp-lib-table`, referenced via `$(KIPRJMOD)`).
 - `Thermostat_Custom.kicad_sym`: custom symbols, currently the AA28F SSR. `sym-lib-table` references it via `$(KIPRJMOD)`.
 - `TODO.txt`: the running design-review checklist, grouped by display/backlight, power, furnace output, I/O and sensor accuracy. Read it before changing the circuit. It records decisions already made, such as the full-bridge DF06S, LMR36510 buck, no LDO, and SSR hookup "A". Tick or add items there when a decision changes.
@@ -27,6 +28,7 @@ Generated, local and backup files are ignored by `pcb/.gitignore` (`fp-info-cach
 
 - 24VAC enters on JP5 (WAGO 250-208, standard thermostat wiring): JP5.1 = C, JP5.2 = R, then W, Y, G on JP5.3-5, JP5.6 spare, millivolt TH/TH_TP on JP5.7-8. It may be a standalone transformer (millivolt furnace) or the furnace's own 24VAC (standard HVAC). Board GND is the bridge DC negative, not C. If C is earth-bonded (common on furnace transformers), board GND swings against earth, so nothing earth-referenced (such as a PC on JP6 USB) may be connected while powered that way.
 - Rail voltages and ratings drive several parts together. Rectified 24VAC peaks at about 40V (26-30VAC unloaded). C8 and C12 are 100V, the TVS D2 (SMC50J48A) clamps at 61.7-64.5V, under U1's 65V rating, and C13 is 63V with a surge rating of at least 72V. Re-check all of these together when changing any one.
+- Net class `24VAC` (0.6 mm clearance, in the `.kicad_pro`) covers C, R, Net-(D1-Pad4), Net-(D1-+), TH and TH_TP by name pattern; renaming those nets drops them out of it. `Thermostat Millivolt.kicad_dru` exempts only U1's own pad-to-pad gaps (VIN to its GND pad). Write units (`0.2mm`) in rules there.
 - U7 (AA28F SSR) is wired as hookup "A": TH (JP5.7) is pin 6, TH_TP (JP5.8) is pin 4, and pin 5 is no-connect. Its footprint is the project's `Toward_AA28F_SMD-6`, built to the datasheet land pattern. KiCad's SMDIP-6 does not match. Keep copper out between its pad rows.
-- W/Y/G are switched from R by PhotoMOS U8/U9/U10 (AQY212GHAZ, 60V abs max), each with an SMAJ40CA TVS across the output. Changing the 24VAC input spec or the TVS means re-checking the clamp against 60V.
-- The display is a 3.5" ILI9488 SPI module with XPT2046 touch. The 1A buck budget (about 700mA worst case) assumes it, so a larger display backlight can break it. Leave JP4.9 (display SDO) unconnected, because it does not tri-state and would fight touch MISO.
+- JP5.3-5 (W/Y/G) are unconnected terminals and IO38-40 are spare. The PhotoMOS W/Y/G stage was removed (millivolt only); it is in git history (commit e9b073a) if it is ever needed again.
+- The display is a 3.5" ILI9488 SPI module with XPT2046 touch. The 1A buck budget (about 700mA worst case) assumes it, so a larger display backlight can break it. T_IRQ (IO5) relies on the module's own 10k pull-up (measured). Leave JP4.9 (display SDO) unconnected, because it does not tri-state and would fight touch MISO.

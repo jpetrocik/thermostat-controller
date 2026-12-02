@@ -2556,172 +2556,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:D_TVS"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "D_TVS"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Bidirectional transient-voltage-suppression diode"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "diode TVS thyrector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "D_TVS_0_1"
-				(polyline
-					(pts
-						(xy -2.54 1.27) (xy -2.54 -1.27) (xy 2.54 1.27) (xy 2.54 -1.27) (xy -2.54 1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.508 1.27) (xy 0 1.27) (xy 0 -1.27) (xy -0.508 -1.27)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0) (xy -1.27 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "D_TVS_1_1"
-				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
-					(name "A1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 0 180)
-					(length 2.54)
-					(name "A2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:D_Zener"
 			(pin_numbers
 				(hide yes)
@@ -7029,570 +6863,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Relay_SolidState:AQY282EHA"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -5.08 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "AQY282EHA"
-				(at 0 5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_DIP:SMDIP-4_W7.62mm"
-				(at -5.08 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" "https://www.lcsc.com/datasheet/C5377929.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Description" "Solid State Relay (Photo MOSFET) 60V, 0.5A, 2.5Ohm, SMDIP-4"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property private "KLC_S6.2" "1-Form-A describes the internal structure of the relay"
-				(at 0 -7.62 0)
-				(show_name yes)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "MOSFET Output Photorelay 1-Form-A"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SMDIP*W7.62mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "AQY282EHA_0_1"
-				(rectangle
-					(start -5.08 3.81)
-					(end 5.08 -3.81)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy -5.08 2.54) (xy -3.175 2.54) (xy -3.175 -2.54) (xy -5.08 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -3.81 -0.635) (xy -2.54 -0.635)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -3.175 -0.635) (xy -3.81 0.635) (xy -2.54 0.635) (xy -3.175 -0.635)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.905 0.508) (xy -0.635 0.508) (xy -1.016 0.381) (xy -1.016 0.635) (xy -0.635 0.508)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.905 -0.508) (xy -0.635 -0.508) (xy -1.016 -0.635) (xy -1.016 -0.381) (xy -0.635 -0.508)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 2.159) (xy 1.016 0.635)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 -0.635) (xy 1.016 -2.159)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.524 2.286) (xy 1.524 2.032) (xy 1.524 2.032)
-					)
-					(stroke
-						(width 0.3556)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.524 1.524) (xy 1.524 1.27) (xy 1.524 1.27)
-					)
-					(stroke
-						(width 0.3556)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.524 0.762) (xy 1.524 0.508) (xy 1.524 0.508)
-					)
-					(stroke
-						(width 0.3556)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.524 -0.508) (xy 1.524 -0.762)
-					)
-					(stroke
-						(width 0.3556)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.524 -1.27) (xy 1.524 -1.524) (xy 1.524 -1.524)
-					)
-					(stroke
-						(width 0.3556)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.524 -2.032) (xy 1.524 -2.286) (xy 1.524 -2.286)
-					)
-					(stroke
-						(width 0.3556)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.651 2.159) (xy 2.794 2.159) (xy 2.794 2.54) (xy 5.08 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.651 1.397) (xy 2.794 1.397) (xy 2.794 0.635)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.651 -0.635) (xy 2.794 -0.635) (xy 2.794 0.635) (xy 1.651 0.635)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.651 -1.397) (xy 2.794 -1.397) (xy 2.794 -0.635)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.651 -2.159) (xy 2.794 -2.159) (xy 2.794 -2.54) (xy 5.08 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.778 1.397) (xy 2.286 1.524) (xy 2.286 1.27) (xy 1.778 1.397)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.778 -1.397) (xy 2.286 -1.27) (xy 2.286 -1.524) (xy 1.778 -1.397)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.794 0.635)
-					(radius 0.127)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.794 0) (xy 3.81 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.794 0)
-					(radius 0.127)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.794 -0.635)
-					(radius 0.127)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.429 1.651) (xy 4.191 1.651)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.429 -1.651) (xy 4.191 -1.651)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 3.81 2.54)
-					(radius 0.127)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.81 1.651) (xy 3.429 0.889) (xy 4.191 0.889) (xy 3.81 1.651)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 3.81 0)
-					(radius 0.127)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.81 -1.651) (xy 3.429 -0.889) (xy 4.191 -0.889) (xy 3.81 -1.651)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.81 -2.54) (xy 3.81 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 3.81 -2.54)
-					(radius 0.127)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "AQY282EHA_1_1"
-				(pin passive line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -2.54 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 2.54 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Sensor_Gas:SCD40-D-R2"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -8654,12 +7924,6 @@
 		(uuid "2bbad402-70cb-4e67-83da-0d883321f73a")
 	)
 	(junction
-		(at 229.87 133.35)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "30fa91d0-1698-4dcf-9425-dfd2f83fef87")
-	)
-	(junction
 		(at 52.07 33.02)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8682,12 +7946,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4a55aa68-addc-424c-b016-8b551f6d838c")
-	)
-	(junction
-		(at 266.7 101.6)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4de58a0d-42b9-4b8a-ac61-b1e5a6eff84f")
 	)
 	(junction
 		(at 72.39 33.02)
@@ -8744,58 +8002,16 @@
 		(uuid "8a2cce08-de47-4a0d-909e-3c3f6a619d20")
 	)
 	(junction
-		(at 266.7 133.35)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8a9cf840-d698-44f4-a47a-377d03409742")
-	)
-	(junction
-		(at 266.7 68.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9260b713-412f-477c-8ebb-787a04c38af2")
-	)
-	(junction
-		(at 266.7 109.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "98a42e54-2619-4d26-bce3-3ad50c371600")
-	)
-	(junction
 		(at 30.48 93.98)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9a5ee597-9ef3-484d-b468-cb0713df1c3a")
 	)
 	(junction
-		(at 266.7 140.97)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a21f4d9b-a6d8-4f33-8aed-61571ac54fd5")
-	)
-	(junction
-		(at 229.87 101.6)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a433a5a1-b25c-4517-9938-b68a650c2343")
-	)
-	(junction
 		(at 30.48 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "afcb96e8-6617-4148-8358-488ac014a937")
-	)
-	(junction
-		(at 266.7 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b7e8670c-ce23-480f-baaf-29755d9e1847")
-	)
-	(junction
-		(at 229.87 68.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b853f6f0-8391-49ff-9228-0af28f0371b5")
 	)
 	(junction
 		(at 86.36 33.02)
@@ -8856,6 +8072,30 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fbb664ea-c1ef-4ecf-befc-3491435c4974")
+	)
+	(no_connect
+		(at 91.44 138.43)
+		(uuid "7096af56-584c-4eef-ab3c-52ef603a20ac")
+	)
+	(no_connect
+		(at 91.44 140.97)
+		(uuid "fe41b7cd-7600-4ce9-a0f1-cacb1cde36fc")
+	)
+	(no_connect
+		(at 91.44 143.51)
+		(uuid "f1719011-22c4-4790-8c3f-702544dfc367")
+	)
+	(no_connect
+		(at 132.08 95.25)
+		(uuid "b11a8d08-e76b-47a1-a67c-ef9d6cd4c1df")
+	)
+	(no_connect
+		(at 132.08 97.79)
+		(uuid "02118822-9f11-4cb9-9da7-c727751fd620")
+	)
+	(no_connect
+		(at 132.08 100.33)
+		(uuid "88c06d7c-4fe4-4538-8f58-518027cbb373")
 	)
 	(no_connect
 		(at 60.96 128.27)
@@ -8943,16 +8183,6 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 133.35) (xy 246.38 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "003248f6-69d9-47b0-871b-6d8eb9d7f4d8")
-	)
-	(wire
-		(pts
 			(xy 58.42 46.99) (xy 86.36 46.99)
 		)
 		(stroke
@@ -9003,16 +8233,6 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 133.35) (xy 271.78 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "04598292-f527-4eed-bc3c-19848bf30f08")
-	)
-	(wire
-		(pts
 			(xy 199.39 128.27) (xy 203.2 128.27)
 		)
 		(stroke
@@ -9040,26 +8260,6 @@
 			(type default)
 		)
 		(uuid "0658f4b7-20c8-4a56-b759-75d9f4792761")
-	)
-	(wire
-		(pts
-			(xy 229.87 68.58) (xy 233.68 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "08302966-f702-41e9-a01d-e79f40b6d1be")
-	)
-	(wire
-		(pts
-			(xy 127 100.33) (xy 132.08 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0b9074eb-181f-4da1-a42a-80b5ae1cf0e2")
 	)
 	(wire
 		(pts
@@ -9113,16 +8313,6 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 76.2) (xy 229.87 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "11083a00-6311-4152-a11f-edb64c3a750e")
-	)
-	(wire
-		(pts
 			(xy 30.48 92.71) (xy 30.48 93.98)
 		)
 		(stroke
@@ -9130,16 +8320,6 @@
 			(type default)
 		)
 		(uuid "1122c7a9-ade2-4183-ac93-aa5562d7cd39")
-	)
-	(wire
-		(pts
-			(xy 266.7 76.2) (xy 271.78 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "11eff45e-4e28-48c4-bf93-6e5b2a7896f5")
 	)
 	(wire
 		(pts
@@ -9163,16 +8343,6 @@
 	)
 	(wire
 		(pts
-			(xy 252.73 123.19) (xy 256.54 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1983744c-3977-4d16-8bae-131cd960b7b3")
-	)
-	(wire
-		(pts
 			(xy 115.57 172.72) (xy 121.92 172.72)
 		)
 		(stroke
@@ -9180,16 +8350,6 @@
 			(type default)
 		)
 		(uuid "1ae51b9d-434f-4dda-ac95-481e27ab36bf")
-	)
-	(wire
-		(pts
-			(xy 266.7 101.6) (xy 271.78 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1b443ab4-322d-444d-8ac5-8c6ea24498fc")
 	)
 	(wire
 		(pts
@@ -9263,26 +8423,6 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 76.2) (xy 266.7 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2727b9e0-28ad-4a84-883c-b094519790d0")
-	)
-	(wire
-		(pts
-			(xy 234.95 90.17) (xy 236.22 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "27a0acd6-b26f-4e65-8841-d4b35cafa98f")
-	)
-	(wire
-		(pts
 			(xy 147.32 24.13) (xy 147.32 26.67)
 		)
 		(stroke
@@ -9333,26 +8473,6 @@
 	)
 	(wire
 		(pts
-			(xy 127 97.79) (xy 132.08 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ea5e091-cd83-4646-bd9f-33190705410f")
-	)
-	(wire
-		(pts
-			(xy 233.68 123.19) (xy 234.95 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2f4caec1-ae86-45c0-ac51-464f2adc2ae1")
-	)
-	(wire
-		(pts
 			(xy 30.48 93.98) (xy 38.1 93.98)
 		)
 		(stroke
@@ -9360,16 +8480,6 @@
 			(type default)
 		)
 		(uuid "2f65357d-cad5-4353-a54e-a3f841cad13d")
-	)
-	(wire
-		(pts
-			(xy 246.38 73.66) (xy 246.38 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3038fe0c-21b9-46ba-85dd-d2e65a395283")
 	)
 	(wire
 		(pts
@@ -9423,16 +8533,6 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 133.35) (xy 229.87 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "39ce6f02-d306-497d-bcdd-6e7c2b019fff")
-	)
-	(wire
-		(pts
 			(xy 30.48 127) (xy 30.48 129.54)
 		)
 		(stroke
@@ -9443,26 +8543,6 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 101.6) (xy 246.38 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ca80f18-aeff-45bd-8054-9bf2fbb63e48")
-	)
-	(wire
-		(pts
-			(xy 266.7 68.58) (xy 271.78 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3f5284e6-e0e9-4125-b854-ad2399edd754")
-	)
-	(wire
-		(pts
 			(xy 237.49 25.4) (xy 237.49 27.94)
 		)
 		(stroke
@@ -9470,16 +8550,6 @@
 			(type default)
 		)
 		(uuid "3fcc2466-e03f-4475-9e3d-6d15568e6cd8")
-	)
-	(wire
-		(pts
-			(xy 266.7 109.22) (xy 271.78 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "401b6718-55c8-4868-9b1a-06a47fbbbbfd")
 	)
 	(polyline
 		(pts
@@ -9563,26 +8633,6 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 68.58) (xy 229.87 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4bcd6492-7d4b-4c1d-a5af-793a011f5626")
-	)
-	(wire
-		(pts
-			(xy 127 95.25) (xy 132.08 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4dcbe46f-e7c0-4d96-8225-347f24a27463")
-	)
-	(wire
-		(pts
 			(xy 149.86 177.8) (xy 152.4 177.8)
 		)
 		(stroke
@@ -9663,26 +8713,6 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 101.6) (xy 233.68 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5811f009-0a89-480d-a19e-71417f5141b5")
-	)
-	(wire
-		(pts
-			(xy 264.16 106.68) (xy 264.16 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5887026a-248e-455b-8ec0-696b4298f966")
-	)
-	(wire
-		(pts
 			(xy 127 90.17) (xy 132.08 90.17)
 		)
 		(stroke
@@ -9721,16 +8751,6 @@
 		)
 		(uuid "5a2a1584-c244-4b1a-becb-63f41d16598b")
 	)
-	(wire
-		(pts
-			(xy 229.87 140.97) (xy 229.87 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5a4af0c1-7fd6-4fc2-a794-d08f11ad1c44")
-	)
 	(polyline
 		(pts
 			(xy 171.45 193.04) (xy 171.45 161.29)
@@ -9760,16 +8780,6 @@
 			(type default)
 		)
 		(uuid "60657ac9-ce00-4ce0-8497-1439f124ba1e")
-	)
-	(wire
-		(pts
-			(xy 266.7 140.97) (xy 271.78 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "646a6fcd-4028-4f5e-8624-14e9d50e40f3")
 	)
 	(wire
 		(pts
@@ -9863,16 +8873,6 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 68.58) (xy 266.7 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "735daf53-4870-48b6-8a87-6b1be0dd6065")
-	)
-	(wire
-		(pts
 			(xy 114.3 180.34) (xy 114.3 184.15)
 		)
 		(stroke
@@ -9880,16 +8880,6 @@
 			(type default)
 		)
 		(uuid "749f7c2b-51a3-45a8-8eb7-eab2caf5c1ef")
-	)
-	(wire
-		(pts
-			(xy 229.87 133.35) (xy 233.68 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "77124c98-5d1e-4e3b-b7d8-b67f605e6345")
 	)
 	(wire
 		(pts
@@ -9993,16 +8983,6 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 138.43) (xy 264.16 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "856b6df8-99d1-4a61-86de-a546e551eb9e")
-	)
-	(wire
-		(pts
 			(xy 66.04 99.06) (xy 67.31 99.06)
 		)
 		(stroke
@@ -10053,16 +9033,6 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 106.68) (xy 264.16 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8b656059-4299-4508-a3d1-dae24a9136bb")
-	)
-	(wire
-		(pts
 			(xy 129.54 72.39) (xy 134.62 72.39)
 		)
 		(stroke
@@ -10093,16 +9063,6 @@
 	)
 	(wire
 		(pts
-			(xy 254 90.17) (xy 257.81 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f12129b-659b-41bf-a18c-40da6bf0a2c5")
-	)
-	(wire
-		(pts
 			(xy 92.71 49.53) (xy 106.68 49.53)
 		)
 		(stroke
@@ -10110,16 +9070,6 @@
 			(type default)
 		)
 		(uuid "908baeda-1b19-4f66-abc6-1250f4c975ec")
-	)
-	(wire
-		(pts
-			(xy 226.06 101.6) (xy 229.87 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "912d96d1-e7f6-477f-9894-14b573b7cdbc")
 	)
 	(wire
 		(pts
@@ -10233,26 +9183,6 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 101.6) (xy 266.7 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a90af733-0587-41ff-936a-3ef98c6df960")
-	)
-	(wire
-		(pts
-			(xy 242.57 123.19) (xy 245.11 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aa718eee-0303-46d3-84aa-965207bacea6")
-	)
-	(wire
-		(pts
 			(xy 30.48 140.97) (xy 35.56 140.97)
 		)
 		(stroke
@@ -10260,16 +9190,6 @@
 			(type default)
 		)
 		(uuid "ab920c30-05a6-41af-95c8-a3b9fbbf6a22")
-	)
-	(wire
-		(pts
-			(xy 246.38 138.43) (xy 246.38 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aed8d33a-f1a0-4851-9958-924b55c22142")
 	)
 	(wire
 		(pts
@@ -10290,16 +9210,6 @@
 			(type default)
 		)
 		(uuid "af740f0d-71e5-49ac-84b4-a9b24f1439a1")
-	)
-	(wire
-		(pts
-			(xy 241.3 68.58) (xy 246.38 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aff6c157-98fc-49a7-96e8-b4488f9603a5")
 	)
 	(polyline
 		(pts
@@ -10380,56 +9290,6 @@
 			(type default)
 		)
 		(uuid "bd00e9c7-2612-4710-89eb-77590be1cd2a")
-	)
-	(wire
-		(pts
-			(xy 264.16 140.97) (xy 266.7 140.97)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bd8ca428-7fb1-4ef7-9097-6e00080ca835")
-	)
-	(wire
-		(pts
-			(xy 261.62 138.43) (xy 264.16 138.43)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be41788f-0753-44e6-bb35-1d7c4e7f517d")
-	)
-	(wire
-		(pts
-			(xy 229.87 109.22) (xy 229.87 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be4f27b8-49a9-46b9-a6d8-aed70cbde935")
-	)
-	(wire
-		(pts
-			(xy 261.62 133.35) (xy 266.7 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bf1b7695-6044-4f37-8080-37c07036a62a")
-	)
-	(wire
-		(pts
-			(xy 252.73 154.94) (xy 256.54 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bfd2c763-5582-4e1e-9ef9-0d2658adbd4e")
 	)
 	(wire
 		(pts
@@ -10543,16 +9403,6 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 73.66) (xy 264.16 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ce2b857f-e957-45d4-bccc-6fbdaf9edf3b")
-	)
-	(wire
-		(pts
 			(xy 127 107.95) (xy 132.08 107.95)
 		)
 		(stroke
@@ -10590,16 +9440,6 @@
 			(type default)
 		)
 		(uuid "d8dc9a94-cf4e-4bda-9a1a-c564e3e1f16a")
-	)
-	(wire
-		(pts
-			(xy 246.38 106.68) (xy 246.38 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d930f42f-7e21-4844-bcdc-bf7dea546f26")
 	)
 	(wire
 		(pts
@@ -10663,16 +9503,6 @@
 	)
 	(wire
 		(pts
-			(xy 264.16 109.22) (xy 266.7 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e2880902-f26b-454b-80dd-f377ce9924f5")
-	)
-	(wire
-		(pts
 			(xy 49.53 33.02) (xy 52.07 33.02)
 		)
 		(stroke
@@ -10713,16 +9543,6 @@
 	)
 	(wire
 		(pts
-			(xy 242.57 154.94) (xy 245.11 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e99c9155-ce54-4d4d-975e-a54e92a6eba9")
-	)
-	(wire
-		(pts
 			(xy 53.34 50.8) (xy 54.61 50.8)
 		)
 		(stroke
@@ -10743,16 +9563,6 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 154.94) (xy 234.95 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ee99bff7-4aa3-4a64-82f5-741cc3db7828")
-	)
-	(wire
-		(pts
 			(xy 66.04 87.63) (xy 66.04 99.06)
 		)
 		(stroke
@@ -10760,16 +9570,6 @@
 			(type default)
 		)
 		(uuid "f017fd45-bdaa-480c-9c54-9981574d64f9")
-	)
-	(wire
-		(pts
-			(xy 261.62 73.66) (xy 264.16 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f420a09c-8925-42f3-93cb-00f1c3ed8200")
 	)
 	(wire
 		(pts
@@ -10790,16 +9590,6 @@
 			(type default)
 		)
 		(uuid "f60654a6-9cd0-4a28-83e1-95c31fd9d9d2")
-	)
-	(wire
-		(pts
-			(xy 243.84 90.17) (xy 246.38 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f732267f-780b-417d-bde1-8378661b42da")
 	)
 	(polyline
 		(pts
@@ -10861,72 +9651,6 @@
 		)
 		(uuid "ffc95442-f17a-41f5-9c3f-fa7e8b2de3c1")
 	)
-	(global_label "CALL_W"
-		(shape output)
-		(at 91.44 138.43 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "0339d76f-b294-4837-b02d-1818a74934fb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 91.44 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "Y"
-		(shape passive)
-		(at 127 97.79 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "03499a7a-a84d-426c-bd83-4f452a034c8d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 127 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "CALL_G"
-		(shape input)
-		(at 233.68 154.94 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "039c0c8e-e567-4197-b255-9f1264bbba99")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 233.68 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "T_IRQ"
 		(shape output)
 		(at 198.12 156.21 180)
@@ -10961,28 +9685,6 @@
 		(uuid "08a72700-b8eb-4cdb-a30b-7b31beeff73b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 198.12 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "CALL_W"
-		(shape input)
-		(at 234.95 90.17 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "0c554dfd-720a-48df-aa4d-d82189803e06")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 234.95 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11059,28 +9761,6 @@
 			)
 		)
 	)
-	(global_label "CALL_G"
-		(shape input)
-		(at 226.06 133.35 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "230a2edd-282c-4eaa-adcf-41a2490ebedb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 226.06 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "MOSI"
 		(shape output)
 		(at 60.96 146.05 180)
@@ -11093,28 +9773,6 @@
 		(uuid "24aaa7f6-f4bc-493f-bb93-ba54a674f7f1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 60.96 146.05 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "W"
-		(shape passive)
-		(at 127 95.25 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "267eda09-32b8-4d08-ac59-d5f6712a13ec")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 127 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11191,28 +9849,6 @@
 			)
 		)
 	)
-	(global_label "G"
-		(shape passive)
-		(at 127 100.33 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "31b506b6-a744-488b-848f-1016c66f53ce")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 127 100.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "SCK"
 		(shape input)
 		(at 199.39 138.43 180)
@@ -11247,72 +9883,6 @@
 		(uuid "348a6415-c07a-48b0-9318-f5715888df3c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 199.39 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "R"
-		(shape passive)
-		(at 271.78 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "366c2efb-fe40-424f-9b44-af5b9a008154")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 271.78 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "CALL_Y"
-		(shape input)
-		(at 226.06 101.6 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "3bee9b67-f6af-4848-8783-4a1c4b5783d4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 226.06 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "R"
-		(shape passive)
-		(at 271.78 133.35 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "3d416ec0-d350-4ded-ac36-62d9d4f7d129")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 271.78 133.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11609,28 +10179,6 @@
 			)
 		)
 	)
-	(global_label "Y"
-		(shape passive)
-		(at 271.78 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "6d672b0f-6b8f-4498-94af-95ae530eb2e5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 271.78 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "SCK"
 		(shape output)
 		(at 60.96 148.59 180)
@@ -11763,28 +10311,6 @@
 			)
 		)
 	)
-	(global_label "CALL_Y"
-		(shape input)
-		(at 233.68 123.19 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7578c4a1-4d9b-4cc3-bc63-1f589e80523b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 233.68 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "T_CS"
 		(shape output)
 		(at 91.44 118.11 0)
@@ -11797,28 +10323,6 @@
 		(uuid "7885cd36-f60c-4f1f-8ed8-a8f90adb538c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 118.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "G"
-		(shape passive)
-		(at 271.78 140.97 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7a1543c6-27e5-4d85-b983-29fe6d847e97")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 271.78 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12027,28 +10531,6 @@
 			)
 		)
 	)
-	(global_label "CALL_Y"
-		(shape output)
-		(at 91.44 140.97 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c48e0e99-07af-42bb-bbe7-3a700cb00663")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 91.44 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "MOSI"
 		(shape input)
 		(at 198.12 151.13 180)
@@ -12061,28 +10543,6 @@
 		(uuid "d9f72404-55e8-4c25-8c5f-3bef15659092")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 198.12 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "W"
-		(shape passive)
-		(at 271.78 76.2 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "db9ef0f2-441c-4ba6-8ab9-f22bc11e784c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 271.78 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12159,28 +10619,6 @@
 			)
 		)
 	)
-	(global_label "CALL_G"
-		(shape output)
-		(at 91.44 143.51 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e86d7bbb-2544-4b26-bc3d-c0e5980056a2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 91.44 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "TFT_BL"
 		(shape output)
 		(at 60.96 135.89 180)
@@ -12225,28 +10663,6 @@
 			)
 		)
 	)
-	(global_label "R"
-		(shape passive)
-		(at 271.78 68.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f044443b-5468-41be-93aa-30e3503401a7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 271.78 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "TH_TP"
 		(shape passive)
 		(at 265.43 41.91 0)
@@ -12259,28 +10675,6 @@
 		(uuid "f629b2a0-dcf0-490f-96a8-9e75c8920b57")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 265.43 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "CALL_W"
-		(shape input)
-		(at 226.06 68.58 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ffc62800-070b-4835-8dab-94a6a469c536")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 226.06 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12676,7 +11070,7 @@
 				)
 			)
 		)
-		(property "Voltage" "50V"
+		(property "Voltage" "100V"
 			(at 66.04 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -12859,96 +11253,6 @@
 			(project "Thermostat Millivolt"
 				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
 					(reference "C14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Relay_SolidState:AQY282EHA")
-		(at 254 135.89 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1afe70fe-815c-4d06-805d-6e341f0c8610")
-		(property "Reference" "U10"
-			(at 254 130.81 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "AQY212GHAZ"
-			(at 254 140.97 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Thermostat Millivolt:Panasonic_AQY212GHA_SMD-4"
-			(at 248.92 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "${KIPRJMOD}/Datasheets/semi_eng_gu1a_aqy21_g.pdf"
-			(at 254 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" "PhotoMOS SSR 1 Form A, 60V (peak AC/DC), 1.1A, 0.7 Ohm max, SMD-4"
-			(at 254 135.89 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7b6037b7-867d-4e30-a5fb-22116853b925")
-		)
-		(pin "2"
-			(uuid "1d7f78e8-b851-4519-805d-db5f4ce532ac")
-		)
-		(pin "3"
-			(uuid "e9335605-7e17-4572-b86a-1aa932057c9a")
-		)
-		(pin "4"
-			(uuid "fd8cc185-06dd-45ac-9e08-a318bc77ff3d")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "U10")
 					(unit 1)
 				)
 			)
@@ -13194,83 +11498,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 229.87 78.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1fb3da54-eaa5-4060-81d6-e18362cd5127")
-		(property "Reference" "#PWR0124"
-			(at 229.87 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 229.87 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 229.87 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 229.87 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 229.87 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f56ff2b3-b3dc-4405-865c-252827f2cfef")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "#PWR0124")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Mechanical:MountingHole")
 		(at 62.23 186.69 0)
 		(unit 1)
@@ -13339,85 +11566,6 @@
 			(project "Thermostat Millivolt"
 				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
 					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 237.49 101.6 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "21e70feb-9a38-4ebf-9474-7e07d0781752")
-		(property "Reference" "R16"
-			(at 237.49 99.06 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "180"
-			(at 237.49 104.14 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 237.49 103.378 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 237.49 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 237.49 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e3e21109-ec88-4539-906c-7fcc75cc42aa")
-		)
-		(pin "2"
-			(uuid "b9ef0166-7c0f-4de2-83a6-4d6dbc22533e")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -13497,85 +11645,6 @@
 			(project "Thermostat Millivolt"
 				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
 					(reference "R9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_TVS")
-		(at 266.7 137.16 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "25fbaa76-2559-473c-919b-68f03e0b7329")
-		(property "Reference" "D5"
-			(at 264.03 135.64 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SMAJ40CA"
-			(at 269.88 137.16 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 266.7 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 266.7 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bidirectional TVS 40V standoff, 400W, SMA"
-			(at 266.7 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a3f2980a-3dd1-43f5-9408-6eb97486e2b1")
-		)
-		(pin "2"
-			(uuid "badbbe55-a64f-48d7-9f9d-ff2f6aaa4982")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "D5")
 					(unit 1)
 				)
 			)
@@ -14089,83 +12158,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 246.38 76.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3a08a7b4-f25d-43b1-8d4c-a7a13befd2de")
-		(property "Reference" "#PWR0123"
-			(at 246.38 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 246.38 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 246.38 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 246.38 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 246.38 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "260924f6-1fe1-452a-9b3a-53a6fb69b4e9")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "#PWR0123")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:LED")
 		(at 41.91 50.8 0)
 		(unit 0)
@@ -14231,7 +12223,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "D-B080508B1-KS2"
+		(property "Manufacturer Part" ""
 			(at 135.89 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -14242,7 +12234,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "方舟 ARKLED"
+		(property "Manufacturer" ""
 			(at 135.89 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -14253,7 +12245,7 @@
 				)
 			)
 		)
-		(property "Supplier Part" "C108412"
+		(property "Supplier Part" ""
 			(at 135.89 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -14528,87 +12520,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_US")
-		(at 229.87 137.16 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4e014d4b-0684-4fbb-b8f3-dd92b3cefc49")
-		(property "Reference" "R19"
-			(at 228.6 137.16 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "10k"
-			(at 228.6 139.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 228.09 137.16 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 229.87 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 229.87 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "13613c23-dce0-419b-bbdc-05c7d18c3007")
-		)
-		(pin "2"
-			(uuid "4756abd3-3137-4dfa-b18f-21a40186d746")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "R19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 149.86 175.26 270)
 		(unit 1)
@@ -14831,7 +12742,7 @@
 				)
 			)
 		)
-		(property "Manufacturer Part" "D-B080508B1-KS2"
+		(property "Manufacturer Part" ""
 			(at 255.27 11.43 0)
 			(hide yes)
 			(show_name no)
@@ -14842,7 +12753,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "方舟 ARKLED"
+		(property "Manufacturer" ""
 			(at 255.27 11.43 0)
 			(hide yes)
 			(show_name no)
@@ -14853,7 +12764,7 @@
 				)
 			)
 		)
-		(property "Supplier Part" "C108412"
+		(property "Supplier Part" ""
 			(at 255.27 11.43 0)
 			(hide yes)
 			(show_name no)
@@ -14886,83 +12797,6 @@
 				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
 					(reference "LED3")
 					(unit 0)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 256.54 123.19 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5560012a-bd02-4833-b04d-be4121464a50")
-		(property "Reference" "#PWR0126"
-			(at 250.19 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 261.37 123.19 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 256.54 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 256.54 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 256.54 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "797ebc1b-de12-43c6-bbfa-2195854673c4")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "#PWR0126")
-					(unit 1)
 				)
 			)
 		)
@@ -15306,162 +13140,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_TVS")
-		(at 266.7 72.39 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "64dd68f8-5d2c-43ed-bde1-60f464ba8345")
-		(property "Reference" "D3"
-			(at 264.03 70.87 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SMAJ40CA"
-			(at 269.88 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 266.7 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 266.7 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bidirectional TVS 40V standoff, 400W, SMA"
-			(at 266.7 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "690f5ca9-167c-4dfa-8124-caafbea149f1")
-		)
-		(pin "2"
-			(uuid "b79e546e-72b4-4d24-b76f-0b5bbea36f13")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "D3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 257.81 90.17 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "64e5e406-1a4d-4c04-be98-e0c7aa2b1c8e")
-		(property "Reference" "#PWR0125"
-			(at 251.46 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 262.64 90.17 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 257.81 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 257.81 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 257.81 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "496c7ee8-a347-44f0-8668-895643a3ebf1")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "#PWR0125")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 76.2 82.55 0)
 		(unit 1)
@@ -15605,7 +13283,7 @@
 				)
 			)
 		)
-		(property "Voltage" "50V"
+		(property "Voltage" "100V"
 			(at 86.36 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -15626,85 +13304,6 @@
 			(project "Thermostat Millivolt"
 				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
 					(reference "C12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 237.49 68.58 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6b835e06-285b-4adc-910a-60402d3be104")
-		(property "Reference" "R14"
-			(at 237.49 66.04 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "180"
-			(at 237.49 71.12 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 237.49 70.358 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 237.49 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 237.49 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2e8a3ffe-b1c7-4188-b9e5-173ffa593f52")
-		)
-		(pin "2"
-			(uuid "a42e4e14-d4ac-4e72-9d0e-9b90b486afcb")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -16019,87 +13618,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_US")
-		(at 229.87 72.39 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7f6c4551-73c7-4575-b912-9dc477aa8d6f")
-		(property "Reference" "R15"
-			(at 228.6 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "10k"
-			(at 228.6 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 228.09 72.39 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 229.87 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 229.87 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "933444a8-1e2a-41bd-b363-7e3723884a1c")
-		)
-		(pin "2"
-			(uuid "da23f61d-f164-45fa-b0ae-45c4bff4b970")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "R15")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 71.12 50.8 90)
 		(unit 1)
@@ -16358,7 +13876,7 @@
 				(justify left top)
 			)
 		)
-		(property "Value" "10uf"
+		(property "Value" "10uF"
 			(at 68.834 94.996 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16812,83 +14330,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 256.54 154.94 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "96a25743-bbb7-4cce-b9e0-8e08143b4084")
-		(property "Reference" "#PWR0127"
-			(at 250.19 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 261.37 154.94 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 256.54 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 256.54 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 256.54 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b16e398c-83b2-4b91-b754-63eadd92b196")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "#PWR0127")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Switch:SW_Push")
 		(at 30.48 148.59 270)
 		(unit 1)
@@ -17221,83 +14662,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 246.38 109.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a1c6a13f-b78f-46a8-b51e-5956cdc3e813")
-		(property "Reference" "#PWR0103"
-			(at 246.38 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 246.38 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 246.38 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 246.38 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 246.38 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3bb29435-a3c1-4bf5-ac93-c30fbd4a0149")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "#PWR0103")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:LED")
 		(at 138.43 72.39 180)
 		(unit 0)
@@ -17423,320 +14787,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_TVS")
-		(at 266.7 105.41 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a8b61480-8dad-4cd4-92ce-df6f13d8c610")
-		(property "Reference" "D4"
-			(at 264.03 103.89 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SMAJ40CA"
-			(at 269.88 105.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 266.7 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 266.7 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bidirectional TVS 40V standoff, 400W, SMA"
-			(at 266.7 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "623b9f02-b1cd-4811-a365-8da16283414f")
-		)
-		(pin "2"
-			(uuid "88fdc3ca-e688-4ba0-9d36-43cef778b1f9")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "D4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 238.76 154.94 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "aaff693b-c809-49d2-9e3c-d40f000c4cde")
-		(property "Reference" "R22"
-			(at 238.76 152.4 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "470"
-			(at 238.76 157.48 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 238.506 153.924 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 238.76 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 238.76 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "97247205-b914-4f89-8d5d-eb953d0b5d27")
-		)
-		(pin "2"
-			(uuid "4cb2704d-2e34-441c-a040-0d064d623062")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "R22")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 250.19 90.17 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "adec631b-21ef-4107-8253-1352e58946cc")
-		(property "Reference" "LED4"
-			(at 250.19 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "LED-0805_R"
-			(at 250.19 92.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
-			(at 250.19 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 250.19 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 250.19 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4da35204-0621-4bcb-a2dc-c2e0083676f4")
-		)
-		(pin "2"
-			(uuid "eeeccdd7-6762-4d18-9f5e-6d3b85bf744f")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "LED4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 229.87 143.51 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "af15b3ec-c47c-43c7-88c5-8161a7b1ec3c")
-		(property "Reference" "#PWR0106"
-			(at 229.87 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 229.87 147.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 229.87 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 229.87 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 229.87 143.51 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "40ceaeff-ccf8-4673-994c-d75a1476c244")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "#PWR0106")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 71.12 87.63 270)
 		(unit 0)
@@ -17758,7 +14808,7 @@
 				(justify left top)
 			)
 		)
-		(property "Value" "100nf"
+		(property "Value" "100nF"
 			(at 68.58 83.566 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17890,85 +14940,6 @@
 			(project "Thermostat Millivolt"
 				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
 					(reference "#FLG02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 238.76 123.19 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b07c57e2-5141-46bc-ab0c-12da1b983101")
-		(property "Reference" "R21"
-			(at 238.76 120.65 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "470"
-			(at 238.76 125.73 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 238.506 122.174 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 238.76 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 238.76 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c9ef0533-55b3-4f74-8d50-c14b09a1551f")
-		)
-		(pin "2"
-			(uuid "a75212f3-e1c0-4ea8-8e32-69dbe40df3b0")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -18125,85 +15096,6 @@
 			(project "Thermostat Millivolt"
 				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
 					(reference "#PWR05")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 237.49 133.35 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b88ece34-dace-48cf-b0c7-02c0bb16816b")
-		(property "Reference" "R18"
-			(at 237.49 130.81 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "180"
-			(at 237.49 135.89 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 237.49 135.128 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 237.49 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 237.49 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cee85603-d300-48a7-ab70-181687eed5fa")
-		)
-		(pin "2"
-			(uuid "44d2497f-86b8-4697-ae53-97c2de2ff98f")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "R18")
 					(unit 1)
 				)
 			)
@@ -18446,85 +15338,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_US")
-		(at 240.03 90.17 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c3f5b4b5-c112-474e-a9ff-eaf7618b7e0f")
-		(property "Reference" "R20"
-			(at 240.03 87.63 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "470"
-			(at 240.03 92.71 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 239.776 89.154 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 240.03 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor, US symbol"
-			(at 240.03 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "36940039-805b-403c-89e6-ab2bdbfe8498")
-		)
-		(pin "2"
-			(uuid "8680c959-d4a7-4d8d-bf93-ca98a9acd9d4")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "R20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Mechanical:MountingHole")
 		(at 74.93 186.69 0)
 		(unit 1)
@@ -18620,7 +15433,7 @@
 				(justify left top)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "47"
 			(at 126.746 70.612 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18675,96 +15488,6 @@
 				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
 					(reference "R8")
 					(unit 0)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Relay_SolidState:AQY282EHA")
-		(at 254 104.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cb70a6d3-fc4d-48e3-9e24-e2a0eab4b2df")
-		(property "Reference" "U9"
-			(at 254 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "AQY212GHAZ"
-			(at 254 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Thermostat Millivolt:Panasonic_AQY212GHA_SMD-4"
-			(at 248.92 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "${KIPRJMOD}/Datasheets/semi_eng_gu1a_aqy21_g.pdf"
-			(at 254 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" "PhotoMOS SSR 1 Form A, 60V (peak AC/DC), 1.1A, 0.7 Ohm max, SMD-4"
-			(at 254 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "55a84cda-5aee-4ca6-b6dc-570beae77fea")
-		)
-		(pin "2"
-			(uuid "ec040913-05da-400f-99b5-64c6a82e2242")
-		)
-		(pin "3"
-			(uuid "a5a78e7e-a49d-45b8-abdf-bd3c1942ab7b")
-		)
-		(pin "4"
-			(uuid "b7e9d97f-8246-4454-aae4-1acb468a74bc")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "U9")
-					(unit 1)
 				)
 			)
 		)
@@ -19005,87 +15728,6 @@
 				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
 					(reference "R13")
 					(unit 0)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 229.87 105.41 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d8e6481e-9a8d-42f3-b9e8-91031ec5e81c")
-		(property "Reference" "R17"
-			(at 228.6 105.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "10k"
-			(at 228.6 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 228.09 105.41 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 229.87 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 229.87 105.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3aeb1669-0ae4-4961-942a-860c7b89dc53")
-		)
-		(pin "2"
-			(uuid "6199c244-cfb0-4f11-bcc2-fd9f467830a2")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "R17")
-					(unit 1)
 				)
 			)
 		)
@@ -19694,85 +16336,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:LED")
-		(at 248.92 123.19 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ebbec1b9-5fd1-4698-9e93-ae6871bcec6f")
-		(property "Reference" "LED5"
-			(at 248.92 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "LED-0805_B"
-			(at 248.92 125.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
-			(at 248.92 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 248.92 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 248.92 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "57829d36-5044-4bc8-95f9-b43c8a5e954a")
-		)
-		(pin "2"
-			(uuid "3fe9380e-24fd-43b3-9617-d4c77f40cb96")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "LED5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R_US")
 		(at 49.53 50.8 90)
 		(unit 0)
@@ -19849,96 +16412,6 @@
 				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
 					(reference "R12")
 					(unit 0)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Relay_SolidState:AQY282EHA")
-		(at 254 71.12 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ed51f39d-9594-4b76-9c44-d6a05d58a2e5")
-		(property "Reference" "U8"
-			(at 254 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "AQY212GHAZ"
-			(at 254 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Thermostat Millivolt:Panasonic_AQY212GHA_SMD-4"
-			(at 248.92 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "${KIPRJMOD}/Datasheets/semi_eng_gu1a_aqy21_g.pdf"
-			(at 254 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" "PhotoMOS SSR 1 Form A, 60V (peak AC/DC), 1.1A, 0.7 Ohm max, SMD-4"
-			(at 254 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3981bb22-619e-48b3-9723-719d58262ee9")
-		)
-		(pin "2"
-			(uuid "6dba344b-cf5d-4f66-904f-64f130019de4")
-		)
-		(pin "3"
-			(uuid "bbe107a4-854d-40f7-bd0c-2c09f62da2ab")
-		)
-		(pin "4"
-			(uuid "c90122f8-fa06-488b-9b3d-9d37fb2f8246")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "U8")
-					(unit 1)
 				)
 			)
 		)
@@ -20220,83 +16693,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 229.87 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f6df6aab-c730-4773-b5c3-fc89953fa011")
-		(property "Reference" "#PWR0104"
-			(at 229.87 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 229.87 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 229.87 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 229.87 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 229.87 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1a2abac3-7098-4875-ae68-099a732741c5")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "#PWR0104")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Diode_Bridge:DF06S")
 		(at 41.91 33.02 0)
 		(unit 1)
@@ -20379,162 +16775,6 @@
 			(project "Thermostat Millivolt"
 				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
 					(reference "D1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 248.92 154.94 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ff8153d1-7c5a-4219-b320-d301d768b2c8")
-		(property "Reference" "LED6"
-			(at 248.92 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "LED-0805_G"
-			(at 248.92 157.48 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
-			(at 248.92 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 248.92 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Light emitting diode"
-			(at 248.92 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "340fd963-c279-4afb-8ad1-93b59d099520")
-		)
-		(pin "2"
-			(uuid "dc190ff5-65e1-4caa-bae8-e447f14a43db")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "LED6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 246.38 140.97 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ffa8e8f4-1f2e-4322-947b-d1b4e248dc4a")
-		(property "Reference" "#PWR0105"
-			(at 246.38 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 246.38 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 246.38 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 246.38 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 246.38 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f350dae7-cce6-4801-879e-9d287cb5262a")
-		)
-		(instances
-			(project "Thermostat Millivolt"
-				(path "/ed92680b-a0e4-4824-aa3e-15823d437095"
-					(reference "#PWR0105")
 					(unit 1)
 				)
 			)

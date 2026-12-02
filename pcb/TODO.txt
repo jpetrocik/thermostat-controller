@@ -46,13 +46,14 @@ POWER / SUPPLY
 [x] DONE: L1 footprint Thermostat Millivolt:L_Eaton_HCM1A1104V3 (Eaton ELX1490
     land pattern). Layout: no traces or vias under L1.
 [x] DONE: U1 footprint is Texas HTSOP-8 EP with thermal vias (matches DDA).
-[ ] Layout: U1 thermal pad copper pour + vias.
 [x] DONE: C13 and D2 symbols updated from library (ERC clean).
 [x] DONE: D2 is now SMC50J48A (ST, 48V standoff, 5kW, D_SMC footprint). Input spec
     is any Class 2 24VAC transformer: Class 2 caps open-circuit output at 30VAC,
     so the rail peak is <= ~41V, under the 48V standoff. Clamp per datasheet:
     58.8V + 0.286 x I -> 61.7V at 10A, 64.5V at 20A (U1 65V rec / 70V abs).
-[ ] Layout: check D_SMC pads against ST Figure 14; cathode bar to the + rail.
+[x] DONE: D_SMC pads checked against ST Figure 14: KiCad's pads (2.5 x 3.3 mm)
+    contain ST's (1.54 x 3.14 mm); kept for hand soldering. Pad 1 (cathode,
+    silk bracket side) is on the + rail.
 [x] DONE: D1 is a full bridge again (DF06S, onsemi pinout 1 +, 2 -, 3 ~, 4 ~,
     footprint Diode_SMD:Diode_Bridge_OnSemi_SDIP-4L). JP1.1 is no longer tied to
     GND; board GND is the bridge DC negative. SAFE ONLY IF the 24VAC source is an
@@ -65,23 +66,15 @@ POWER / SUPPLY
     push-in): JP5.1 = C -> D1.3, JP5.2 = R -> F1. JP5.3-5 = W, Y, G (labels
     only, no drivers yet); JP5.6-8 spare. Same input for a standalone
     transformer (millivolt) or the furnace's 24VAC (standard HVAC).
-[ ] Furnace 24VAC transformers often bond C to chassis/earth. Board GND is the
-    bridge DC negative, so it then swings ~40V against earth each cycle. Keep
-    anything earth-referenced (PC USB on JP6) off the board when on such a
-    supply, or isolate it. Add a silkscreen note at JP5 saying so.
-[x] DONE: W/Y/G outputs: U8/U9/U10 Panasonic AQY212GHAZ PhotoMOS (60V abs,
-    48V recommended peak, 1.1A, 3A/100ms peak), pin 4 = R, pin 3 = W/Y/G.
-    LED drive 180R from CALL_W/CALL_Y/CALL_G (IO38/IO39/IO40, ~11mA) with 10k
-    pull-downs so outputs stay off through reset/boot. D3-D5 SMAJ40CA across
-    each output clamp coil kickback. Footprint Panasonic_AQY212GHA_SMD-4 is
-    the datasheet land pattern (1.5x1.9mm pads, 8.3mm span), not SMDIP-4.
-[x] DONE: Call indicators: LED4 red (W), LED5 blue (Y), LED6 green (G), each
-    with 470R from CALL_W/Y/G to GND, same as LED3/R13 on HEAT. GPIO load per
-    output ~11mA (PhotoMOS LED) + ~2.8mA (indicator).
-[ ] Verify SMAJ40CA clamp at ~1A coil current stays under the AQY212GH's 60V
-    abs max (Littelfuse curve). 40V standoff vs 42V Class 2 open-circuit peak.
-[ ] PhotoMOS outputs have no overcurrent protection: a shorted W/Y/G load
-    above 3A/100ms kills the part, usually failing shorted (call stuck on).
+[x] DONE: Furnace 24VAC transformers often bond C to chassis/earth. Board GND is
+    the bridge DC negative, so it then swings ~40V against earth each cycle.
+    Bottom silk NOTES list now says: isolated transformer only; if C is
+    earth-bonded, unplug 24VAC before connecting USB.
+[x] DONE: Millivolt only, no W/Y/G outputs. The PhotoMOS stage (U8-U10
+    AQY212GHAZ, D3-D5 SMAJ40CA, LED4-6 call indicators, R14-R22) was removed.
+    JP5.3-5 (W/Y/G) are unconnected terminals and IO38-40 are spare. The
+    previous design is in git (commit e9b073a) if W/Y/G switching is wanted
+    again: loads were fed from R before F1, so the R trace then needs >= 1 mm.
 [x] DONE: C6 removed. Buck output is C10 + C5 (2 x 22uF, TI Table 8-1 minimum
     for 3.3V) + C4 100nF. If Wi-Fi TX bursts cause brownouts or display
     glitches, add a third 22uF back.
@@ -99,8 +92,9 @@ FURNACE OUTPUT (U7 AA28F SSR, JP5.7/JP5.8)
     parallel with the SSR input (~2.8mA; GPIO41 total ~14mA). Shows GPIO41 state.
 [x] DONE: JP2 removed. Millivolt valve now on JP5.7 (TH, U7 pin 6) and JP5.8
     (TH_TP, U7 pin 4). JP5.6 is left empty as a spacer from the 24VAC pins.
-[ ] AA28F is 40V max: 24VAC wired into JP5.7/8 by mistake can kill U7.
-    Silkscreen JP5.7/8 "MILLIVOLT ONLY".
+[x] DONE: AA28F is 40V max: 24VAC wired into JP5.7/8 by mistake can kill U7.
+    Covered by the bottom wire chart ("TH TP ... MILLIVOLT VALVE ONLY"); no
+    extra top label.
 [x] DONE: Heat fail-safe is the firmware watchdog only (no hardware change). On
     a watchdog reset GPIO41 goes high-Z and R1 pulls HEAT low, turning heat off.
 [ ] Firmware: enable the hardware task/interrupt watchdog so a hang resets the
@@ -113,11 +107,9 @@ FURNACE OUTPUT (U7 AA28F SSR, JP5.7/JP5.8)
 I/O AND CONNECTORS
 ------------------
 [x] DONE: Sensor changed SCD40 -> SHT45 module (VIN/GND/SCL/SDA, 3.3V only,
-    onboard 10k pull-ups; with R3/R4 4.7k ~3.2k total). JP7 pins 1/2 swapped to
+    onboard 10k pull-ups, the only I2C pull-ups: R3/R4 removed). JP7 pins 1/2 swapped to
     match. No CO2 sensing; SCD40 200mA pulses and local decoupling no longer needed.
-[x] DONE: JP8 PIR header added (1 +3V3, 2 PIR -> IO15, 3 GND), JST XH B3B-XH-A.
-[ ] Pick a PIR that runs on 3.3V (e.g. AM312) and add it to the BOM. HC-SR501
-    needs a 4.5V+ supply.
+[x] DONE: JP8 PIR header and JP3 removed from the design. No PIR; IO15 is free.
 [x] DONE: JP6.1 stays on +3V3. JP6 pins 1 (+3V3) and 4 (GND) double as a 3.3V
     bench/USB-adapter power input (keep it 3.0-3.6V). Safe: backfeed only charges
     U1's input below its turn-on voltage, and neither U1 (PFM) nor the adapter
@@ -131,10 +123,10 @@ I/O AND CONNECTORS
     with the antenna keep-out clear of copper (or overhanging).
 [x] DONE: TFT SPI on IO MUX pins for 80MHz: TFT_CS IO4 -> IO10, SCK IO18 -> IO12
     (MOSI IO11, MISO IO13). IO35-37 stay unused (octal PSRAM).
-[x] DONE: Relay drives moved to U2's bottom row (nearest the relays) for routing:
-    CALL_W IO4 -> IO38 (pin 31), CALL_Y IO9 -> IO39 (32), CALL_G IO18 -> IO40 (33),
-    HEAT IO6 -> IO41 (34). IO42 (35) spare. IO39-42 are JTAG only if the eFuse
-    selects pad JTAG; default is USB-JTAG. Firmware pin map must match.
+[x] DONE: HEAT moved to U2's bottom row (nearest U7) for routing: IO6 -> IO41
+    (pin 34). IO38-40 (pins 31-33, formerly CALL_W/Y/G) and IO42 (35) are spare.
+    IO39-42 are JTAG only if the eFuse selects pad JTAG; default is USB-JTAG.
+    Firmware pin map must match.
 [ ] Firmware: TFT pin map CS=10, SCLK=12, MOSI=11, MISO=13, RST=8; set SPI clock to
     the fastest clock the ILI9488 runs stably (datasheet SPI write is ~20MHz;
     these modules usually run 40-60MHz, 80MHz unlikely). ILI9488 SPI is 18-bit
@@ -155,3 +147,23 @@ SENSOR ACCURACY
     heat (U1, L1, ESP32).
 [ ] Enclosure: vent the SHT45 to room air and keep it thermally isolated from the
     inside of the case.
+
+LAYOUT (board shrink)
+---------------------
+[x] DONE: Board shrunk from 110 x 80 to 107 x 69 mm (x 110-217, y 60-129). JP5
+    rotated CCW to vertical, left of the wire hole (C at the bottom, TH_TP at the
+    top). Relay row moved 8.5 mm left; SW1/SW2 now side by side under U2.
+    Mounting holes (114.5, 64.5), (206, 64.5), (114.5, 124.5), (212.5, 124.5).
+[x] DONE: Antenna notch: U2 at (203.75, 88); its antenna (x 210.5-216.5) sits over
+    a notch in the right edge (x 210.5-217, y 77-99), so nothing overhangs. The
+    antenna must stay right of the 98 mm display (MSP3520 on JP4 reaches about
+    x 209.5), or the display's ground planes detune it. Keep all parts out of
+    U2's keep-out (x >= 210.5, y 64-112).
+[ ] Place JP7 (SHT45 cable), parked off the board at (230, 135), on the bottom
+    edge toward the enclosure's sensor bay.
+[ ] Route the board. Only the buck section's traces were kept. Leave the strip
+    y 74.5-81.5 (x 117-190) for the JP4 -> U2 TFT bus, and y 124.5-128 for the
+    HEAT bus under the SSR LED.
+[ ] Tidy reference designators (C1/R5/R7, SW1/SW2, LED1/R8, LED2/R12, D3 overlap).
+[ ] Export the STEP to enclosure/ and re-fit the base (holes, wire hole, buttons
+    now under U2, sensor bay).

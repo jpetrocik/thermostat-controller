@@ -1,0 +1,14 @@
+(version 1)
+
+# U1 (LMR36510, HotRod QFN) VIN pins sit 0.3 mm from its GND pad by package design;
+# TI rates the part for 65 V. Exempt U1's own pad-to-pad gaps from the 24VAC net-class
+# clearance. Everything else on those nets still gets 0.6 mm.
+(rule "U1 package pad pitch"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U1') && B.memberOfFootprint('U1')")
+	(constraint clearance (min 0.2mm)))
+
+# H4 sits under the end of U2's (ESP32 module) courtyard by choice.
+(rule "H4 under U2 courtyard"
+	(condition "(A.Reference == 'H4' && B.Reference == 'U2') || (A.Reference == 'U2' && B.Reference == 'H4')")
+	(constraint courtyard_clearance)
+	(severity ignore))

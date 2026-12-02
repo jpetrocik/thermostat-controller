@@ -516,6 +516,25 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.6,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "24VAC",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -523,7 +542,32 @@
     },
     "net_colors": {},
     "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "24VAC",
+        "pattern": "C"
+      },
+      {
+        "netclass": "24VAC",
+        "pattern": "R"
+      },
+      {
+        "netclass": "24VAC",
+        "pattern": "Net-(D1-Pad4)"
+      },
+      {
+        "netclass": "24VAC",
+        "pattern": "Net-(D1-+)"
+      },
+      {
+        "netclass": "24VAC",
+        "pattern": "TH"
+      },
+      {
+        "netclass": "24VAC",
+        "pattern": "TH_TP"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
@@ -533,7 +577,7 @@
       "plot": "",
       "pos_files": "",
       "specctra_dsn": "",
-      "step": "",
+      "step": "../enclosure/Thermostat Millivolt.step",
       "svg": "",
       "vrml": ""
     },
