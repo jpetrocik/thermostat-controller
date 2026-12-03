@@ -1,0 +1,13 @@
+# KiCad temporary, lock, history and backup files
+*.bak
+*.kicad_pcb-bak
+*.kicad_prl
+*.lck
+fp-info-cache
+.history/
+*-backups/
+_autosave-*
+
+# Exported board STEP/STL (regenerate with kicad-cli); 3dmodels/*.step are sources and stay tracked
+/*.step
+/*.stl

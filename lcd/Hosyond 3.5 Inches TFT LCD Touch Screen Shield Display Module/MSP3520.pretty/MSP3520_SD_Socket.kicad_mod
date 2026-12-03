@@ -1,0 +1,12 @@
+(footprint "MSP3520_SD_Socket" (version 20240108) (generator "make_board.py") (layer "F.Cu")
+	(descr "Full-size SD socket outline as drawn on MSP3520 back view, 3.0 mm tall")
+	(attr exclude_from_pos_files exclude_from_bom)
+	(fp_text reference "REF**" (at 0 -17.490000000000002) (layer "F.SilkS") hide
+		(effects (font (size 1 1) (thickness 0.15))))
+	(fp_text value "SD_Socket_FullSize" (at 0 0) (layer "F.Fab")
+		(effects (font (size 1 1) (thickness 0.15))))
+	(fp_rect (start -9.5550 -13.4900) (end 9.5550 13.4900) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+	(fp_rect (start 0.6150 -15.8500) (end 9.5550 -13.4900) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+	(model "${KIPRJMOD}/3dmodels/MSP3520_SD_Socket.step"
+		(offset (xyz 0 0 -0.085)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+)

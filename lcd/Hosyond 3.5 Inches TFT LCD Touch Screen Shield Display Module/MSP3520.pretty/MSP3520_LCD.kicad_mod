@@ -1,0 +1,15 @@
+(footprint "MSP3520_LCD" (version 20240108) (generator "make_board.py") (layer "F.Cu")
+	(descr "3.5in ILI9488 LCD + resistive touch stack, 4.2 mm above PCB top, 5.8 incl. PCB (lcdwiki MSP3520_Size.pdf)")
+	(attr exclude_from_pos_files exclude_from_bom)
+	(fp_text reference "REF**" (at 0 -43.98) (layer "F.SilkS") hide
+		(effects (font (size 1 1) (thickness 0.15))))
+	(fp_text value "MSP3520_LCD" (at 0 0) (layer "F.Fab")
+		(effects (font (size 1 1) (thickness 0.15))))
+	(fp_rect (start -27.7500 -42.4800) (end 27.7500 42.4800) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+	(fp_rect (start -27.5000 -42.3800) (end 27.5000 41.9800) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+	(fp_rect (start -25.2800 -39.9700) (end 25.2800 37.8700) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+	(fp_rect (start -24.4800 -39.0700) (end 24.4800 34.3700) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))
+	(fp_rect (start -27.7500 -42.4800) (end 27.7500 42.4800) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+	(model "${KIPRJMOD}/3dmodels/MSP3520_LCD.step"
+		(offset (xyz 0 0 -0.085)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+)

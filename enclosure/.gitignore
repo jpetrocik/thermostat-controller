@@ -1,0 +1,11 @@
+# SolidCraft lock and backup files (the lock exists only while the design is open)
+.~*.lock
+*.bak
+
+# Mesh exports for printing; regenerate from enclosure.sc. The .3mf files are kept:
+# they carry the print orientation/plate set up in Bambu Studio.
+*.stl
+
+# Copies of the board and LCD STEP files (generated in ../pcb and ../lcd), kept here only
+# because SolidCraft can import from this folder; enclosure.sc stores the models itself.
+*.step
