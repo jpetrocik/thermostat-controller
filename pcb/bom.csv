@@ -14,7 +14,7 @@ D1,onsemi DF06S,
 D2,ST SMC50J48A,Alt#: ST SM50T56AY
 F1,Littelfuse 0452.500MRL,
 JP4,,"Pin socket, female, 1x14, 2.54 mm, vertical, THT"
-JP5,WAGO 250-208,"PCB terminal block, push-in, 8-pole, 3.5 mm, 1.5 mm², THT"
+JP5,On Shore OSTTE080104,"PCB terminal block, screw (M2), 8-pole, 3.5 mm, AWG 26-16, wire entry parallel to PCB, 8.4 mm tall, black, THT"
 JP6,,"Pin header, male, 1x4, 2.54 mm, vertical, THT (LCSC C124378)"
 JP7,JST B4B-XH-A,"XH header, 1x4, 2.50 mm, vertical, THT"
 L1,Eaton HCM1A1104V3-220-R,"22 uH, shielded, Isat 4.6 A, DCR 65 mOhm max, 10.8 x 10.0 x 4.0 mm"

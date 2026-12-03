@@ -62,10 +62,18 @@ POWER / SUPPLY
 [x] DONE: Power LED: LED2 (green 0805) + R12 15k 1206 from the rectified rail
     to GND. Lights when 24VAC reaches the board, even if the buck is down.
     ~2mA at 32V nominal, 2.6mA / 0.1W in R12 at the 41V peak.
-[x] DONE: JP1 removed. 24VAC now enters on JP5 (WAGO 250-208, 8-pole 3.5mm
-    push-in): JP5.1 = C -> D1.3, JP5.2 = R -> F1. JP5.3-5 = W, Y, G (labels
+[x] DONE: JP1 removed. 24VAC now enters on JP5 (8-pole 3.5mm terminal block,
+    now On Shore OSTTE080104, see below): JP5.1 = C -> D1.3, JP5.2 = R -> F1. JP5.3-5 = W, Y, G (labels
     only, no drivers yet); JP5.6-8 spare. Same input for a standalone
     transformer (millivolt) or the furnace's 24VAC (standard HVAC).
+[x] DONE: JP5 changed from WAGO 250-208 to On Shore OSTTE080104 (screw, 3.5mm,
+    AWG 26-16). The display sits 11 mm above the board right over JP5; the
+    WAGO was 13.1 mm tall with 45 deg top entry, so it and its wires hit the
+    LCD. The OSTTE is 8.4 mm tall with wire entry parallel to the board,
+    facing the wire cutout (~7 mm to bend the wires in). Same pin x and
+    labels; single row at y 81. Wire it before plugging the LCD in (screws
+    are under the display). The LCD module's SD socket must be removed: it
+    hangs 3 mm below the LCD over JP5.
 [x] DONE: Furnace 24VAC transformers often bond C to chassis/earth. Board GND is
     the bridge DC negative, so it then swings ~40V against earth each cycle.
     Bottom silk NOTES list now says: isolated transformer only; if C is

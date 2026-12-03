@@ -16104,7 +16104,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Thermostat Millivolt:WAGO_250-208_1x08_P3.50mm_Staggered"
+		(property "Footprint" "Thermostat Millivolt:OnShore_OSTTE080104_1x08_P3.50mm_Horizontal"
 			(at 137.16 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -16115,7 +16115,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "${KIPRJMOD}/Datasheets/WAGO_250-208en.pdf"
+		(property "Datasheet" "${KIPRJMOD}/Datasheets/OSTTEXX0104.pdf"
 			(at 137.16 97.79 0)
 			(hide yes)
 			(show_name no)
