@@ -42,3 +42,7 @@ report.txt
 *.log
 *.raw
 .svg2shenzhen-cache
+
+# Fab outputs (regenerate from the board)
+gerbers/
+*_gerbers.zip
