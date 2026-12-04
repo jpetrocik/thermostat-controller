@@ -6,9 +6,10 @@
 #include <Arduino.h>
 #include "ui.h"
 #include "configuration.h"
+#include "../lcd.h"
 #include <lvgl.h>
 
-void incrementSetTemp(uint8_t delta, lv_obj_t *obj)
+void incrementSetTemp(int8_t delta, lv_obj_t *obj)
 {
 	DeviceConfig *config = currentDeviceConfig();
 	if (!config->heatEnabled)
@@ -16,9 +17,10 @@ void incrementSetTemp(uint8_t delta, lv_obj_t *obj)
 		return;
 	}
 
-	// The UI must be update here because dirty isn't set until the button is released. Using
+	// The label is updated here because dirty (and the main-loop refresh) is
+	// only set when the button is released.
 	config->setTemp += delta;
-	config->setTemp = constrain(config->setTemp, 0, 99);
+	constrainDeviceConfig(config);
 	lv_label_set_text_fmt(ui_SetTemperature, "%i", config->setTemp);
 
 	lv_obj_set_style_opa(obj, LV_OPA_30, LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -84,4 +86,11 @@ void hytersisValueChanged(lv_event_t *e)
 	DeviceConfig *config = currentDeviceConfig();
 	config->hysteresis = selectedIndex;
 	config->dirty = true;
+}
+
+void calibrateTouchClicked(lv_event_t *e)
+{
+	// Settings changes are saved by the main loop before LVGL runs, so nothing
+	// is pending when this restarts the board.
+	lcd_restartForTouchCalibration();
 }

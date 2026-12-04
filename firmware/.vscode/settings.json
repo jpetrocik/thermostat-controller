@@ -1,5 +1,7 @@
 {
     "files.associations": {
         "ui_events.h": "c"
-    }
+    },
+    "cmake.sourceDirectory": "/home/john/Development/personal/thermostat-controller/firmware/src/ui",
+    "cmake.autoDetectSourceDirectory": false
 }

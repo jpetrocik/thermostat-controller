@@ -5,15 +5,23 @@
 #include <ArduinoJson.h>
 
 static const char *CONFIG_PATH = "/config.json";
+static const char *CONFIG_TEMP_PATH = "/config.tmp";
 static const size_t MAX_CONFIG_SIZE = 16 * 1024; // 16 KB cap
+
+static bool mounted = false;
+
+bool storage_begin()
+{
+  mounted = LittleFS.begin(true);
+  if (!mounted)
+    Serial.println("LittleFS mount failed");
+  return mounted;
+}
 
 bool saveDeviceConfig(const DeviceConfig &cfg)
 {
-  if (!LittleFS.begin())
-  {
-    Serial.println("LittleFS mount failed");
+  if (!mounted)
     return false;
-  }
 
   JsonDocument doc;
   doc["deviceName"] = cfg.deviceName;
@@ -26,35 +34,44 @@ bool saveDeviceConfig(const DeviceConfig &cfg)
   doc["setTemp"] = cfg.setTemp;
   doc["heatEnabled"] = cfg.heatEnabled;
   doc["hysteresis"] = cfg.hysteresis;
+  JsonArray touchCalibration = doc["touchCalibration"].to<JsonArray>();
+  for (uint16_t value : cfg.touchCalibration)
+    touchCalibration.add(value);
 
-  File f = LittleFS.open(CONFIG_PATH, "w");
+  // Write a temp file and rename it over the old one, so a power cut mid-write
+  // leaves the previous config intact.
+  File f = LittleFS.open(CONFIG_TEMP_PATH, "w");
   if (!f)
   {
     Serial.println("Failed to open config file for writing");
     return false;
   }
 
-  if (serializeJsonPretty(doc, f) == 0)
+  size_t written = serializeJsonPretty(doc, f);
+  f.close();
+  if (written == 0)
   {
     Serial.println("Failed to write config");
-    f.close();
+    LittleFS.remove(CONFIG_TEMP_PATH);
     return false;
   }
 
-  f.close();
+  if (!LittleFS.rename(CONFIG_TEMP_PATH, CONFIG_PATH))
+  {
+    LittleFS.remove(CONFIG_PATH);
+    if (!LittleFS.rename(CONFIG_TEMP_PATH, CONFIG_PATH))
+    {
+      Serial.println("Failed to replace config file");
+      return false;
+    }
+  }
   return true;
 }
 
 bool loadDeviceConfig(DeviceConfig *cfg)
 {
-  if (!cfg)
+  if (!cfg || !mounted)
     return false;
-
-  if (!LittleFS.begin(true))
-  {
-    Serial.println("LittleFS mount failed");
-    return false;
-  }
 
   if (!LittleFS.exists(CONFIG_PATH))
   {
@@ -77,10 +94,7 @@ bool loadDeviceConfig(DeviceConfig *cfg)
     return false;
   }
 
-  // Use a dynamic buffer sized to file size but capped
-  size_t capacity = min<size_t>(size + 1, 4096);
   JsonDocument doc;
-
   DeserializationError err = deserializeJson(doc, f);
   f.close();
   if (err)
@@ -101,6 +115,13 @@ bool loadDeviceConfig(DeviceConfig *cfg)
   cfg->setTemp = doc["setTemp"] | cfg->setTemp;
   cfg->heatEnabled = doc["heatEnabled"] | cfg->heatEnabled;
   cfg->hysteresis = doc["hysteresis"] | cfg->hysteresis;
+
+  JsonArrayConst touchCalibration = doc["touchCalibration"];
+  if (touchCalibration.size() == 5)
+  {
+    for (size_t i = 0; i < 5; i++)
+      cfg->touchCalibration[i] = touchCalibration[i] | 0;
+  }
 
   cfg->dirty = false;
   return true;

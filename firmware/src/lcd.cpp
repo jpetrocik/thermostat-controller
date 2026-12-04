@@ -3,37 +3,65 @@
 #ifdef LCD_ENABLED
 #include <Arduino.h>
 #include <lvgl.h>
-#include <TFT_eSPI.h> // Hardware-specific library
+#include <TFT_eSPI.h>
+#include <esp_attr.h>
+#include <esp_system.h>
+#include "lcd.h"
 #include "ui/ui.h"
-#include <XPT2046_Touchscreen.h>
 
-XPT2046_Touchscreen touchscreen(TOUCH_CS, TOUCH_IRQ);
+// Partial-render buffer: 1/10 of the screen, RGB565. TFT_eSPI converts to the
+// ILI9488's 18-bit SPI format as it sends.
+static const size_t DRAW_BUF_PIXELS = TFT_HOR_RES * TFT_VER_RES / 10;
+static uint16_t drawBuffer[DRAW_BUF_PIXELS];
 
-uint32_t lcd_drawBufffer[DRAW_BUF_SIZE / 4];
+static const uint8_t BACKLIGHT_PWM_CHANNEL = 0;
 
-long touch_x, touch_y, touch_z;
+static TFT_eSPI tft;
+static bool backlightDimmed = false;
+static bool ignoreTouchUntilRelease = false;
 
-unsigned long lastUIUpdate = 0;
-
-uint32_t lcd_tickProvider()
+static uint32_t lcd_tickProvider()
 {
     return millis();
 }
 
-void touchscreen_read(lv_indev_t *indev, lv_indev_data_t *data)
+static void lcd_flush(lv_display_t *disp, const lv_area_t *area, uint8_t *pixels)
 {
-    if (touchscreen.tirqTouched() && touchscreen.touched())
+    uint32_t width = lv_area_get_width(area);
+    uint32_t height = lv_area_get_height(area);
+
+    tft.startWrite();
+    tft.setAddrWindow(area->x1, area->y1, width, height);
+    tft.pushColors((uint16_t *)pixels, width * height, true);
+    tft.endWrite();
+
+    lv_display_flush_ready(disp);
+}
+
+static void touchscreen_read(lv_indev_t *indev, lv_indev_data_t *data)
+{
+    uint16_t x, y;
+
+    // T_IRQ goes low while pressed; skip the SPI transfer otherwise.
+    bool pressed = digitalRead(TOUCH_IRQ_PIN) == LOW && tft.getTouch(&x, &y);
+
+    // A touch on a dimmed screen only wakes it: LVGL sees no press until the
+    // finger lifts, so it can't change the setpoint or a setting.
+    if (pressed && backlightDimmed)
     {
-        TS_Point p = touchscreen.getPoint();
+        ledcWrite(BACKLIGHT_PWM_CHANNEL, BACKLIGHT_BRIGHTNESS);
+        backlightDimmed = false;
+        ignoreTouchUntilRelease = true;
+        lv_display_trigger_activity(NULL);
+    }
+    if (!pressed)
+        ignoreTouchUntilRelease = false;
 
-        // Calibrate Touchscreen points with map function to the correct width and height
-        touch_x = map(p.x, 200, 3700, 1, TFT_HOR_RES);
-        touch_y = map(p.y, 240, 3800, 1, TFT_VER_RES);
-        touch_z = p.z;
-
+    if (pressed && !ignoreTouchUntilRelease)
+    {
         data->state = LV_INDEV_STATE_PRESSED;
-        data->point.x = touch_x;
-        data->point.y = touch_y;
+        data->point.x = x;
+        data->point.y = y;
     }
     else
     {
@@ -41,25 +69,78 @@ void touchscreen_read(lv_indev_t *indev, lv_indev_data_t *data)
     }
 }
 
+static bool hasTouchCalibration(const uint16_t calibration[5])
+{
+    for (int i = 0; i < 5; i++)
+        if (calibration[i] != 0)
+            return true;
+    return false;
+}
+
+// Set before a software restart to ask the next boot to calibrate touch.
+// RTC_NOINIT memory survives a software restart but not a power cycle.
+static const uint32_t TOUCH_CALIBRATION_REQUEST = 0x7C41B8A5;
+RTC_NOINIT_ATTR static uint32_t touchCalibrationRequest;
+
+void lcd_restartForTouchCalibration()
+{
+    Serial.println("Restarting to calibrate touch");
+    touchCalibrationRequest = TOUCH_CALIBRATION_REQUEST;
+    Serial.flush();
+    ESP.restart();
+}
+
+// Returns true once, on the boot after lcd_restartForTouchCalibration().
+static bool takeTouchCalibrationRequest()
+{
+    bool requested = esp_reset_reason() == ESP_RST_SW && touchCalibrationRequest == TOUCH_CALIBRATION_REQUEST;
+    touchCalibrationRequest = 0;
+    return requested;
+}
+
+static void calibrateTouch(uint16_t calibration[5])
+{
+    tft.fillScreen(TFT_BLACK);
+    tft.setTextColor(TFT_WHITE, TFT_BLACK);
+    tft.setTextDatum(MC_DATUM);
+    tft.drawString("Touch the tip of each arrow", TFT_HOR_RES / 2, TFT_VER_RES / 2, 2);
+
+    // Waits until all four corners are touched.
+    tft.calibrateTouch(calibration, TFT_MAGENTA, TFT_BLACK, 15);
+
+    Serial.printf("Touch calibration: %u, %u, %u, %u, %u\n",
+                  calibration[0], calibration[1], calibration[2], calibration[3], calibration[4]);
+    tft.fillScreen(TFT_BLACK);
+}
+
 void lcd_setup()
 {
-    pinMode(TFT_BACKLIGHT, OUTPUT);
-    digitalWrite(TFT_BACKLIGHT, HIGH); // Turn on backlight
+    pinMode(TOUCH_IRQ_PIN, INPUT_PULLUP);
+
+    // Pulses TFT_RST, initialises the ILI9488 and the shared SPI bus.
+    tft.begin();
+    tft.setRotation(TFT_ROTATION);
+    tft.fillScreen(TFT_BLACK);
+
+    ledcSetup(BACKLIGHT_PWM_CHANNEL, 5000, 8);
+    ledcAttachPin(TFT_BACKLIGHT_PIN, BACKLIGHT_PWM_CHANNEL);
+    ledcWrite(BACKLIGHT_PWM_CHANNEL, BACKLIGHT_BRIGHTNESS);
+
+    // Runs before the watchdog is armed, with HEAT already off.
+    DeviceConfig *config = currentDeviceConfig();
+    if (takeTouchCalibrationRequest() || !hasTouchCalibration(config->touchCalibration))
+    {
+        calibrateTouch(config->touchCalibration);
+        config->dirty = true;
+    }
+    tft.setTouch(config->touchCalibration);
 
     lv_init();
-
-    // touchscreenSPI.begin(XPT2046_CLK, XPT2046_MISO, XPT2046_MOSI, XPT2046_CS);
-    touchscreen.begin();
-    // Set the Touchscreen rotation in landscape mode
-    // Note: in some displays, the touchscreen might be upside down, so you might need to set the rotation to 0: touchscreen.setRotation(0);
-    touchscreen.setRotation(0);
-
-    /*Set a tick source so that LVGL will know how much time elapsed. */
     lv_tick_set_cb(lcd_tickProvider);
 
-    /*TFT_eSPI can be enabled lv_conf.h to initialize the display in a simple way*/
-    lv_display_t *disp = lv_tft_espi_create(TFT_HOR_RES, TFT_VER_RES, lcd_drawBufffer, sizeof(lcd_drawBufffer));
-    lv_display_set_rotation(disp, LV_DISPLAY_ROTATION_90);
+    lv_display_t *disp = lv_display_create(TFT_HOR_RES, TFT_VER_RES);
+    lv_display_set_flush_cb(disp, lcd_flush);
+    lv_display_set_buffers(disp, drawBuffer, NULL, sizeof(drawBuffer), LV_DISPLAY_RENDER_MODE_PARTIAL);
 
     lv_indev_t *indev = lv_indev_create();
     lv_indev_set_type(indev, LV_INDEV_TYPE_POINTER);
@@ -68,31 +149,56 @@ void lcd_setup()
     lv_indev_set_long_press_repeat_time(indev, 250);
 
     ui_init();
-
-    // lv_timer_create(lcd_updateCookTime, 1000, NULL); // Create a timer to update the temperature every second
 }
 
-void lcd_loop(bool uiStale, float temperature, float humidity)
+void lcd_loop(bool refresh, const SensorReading &reading, bool heatOn)
 {
-    if (uiStale)
+    if (refresh)
     {
-        lv_label_set_text_fmt(ui_Temperature, "%d", (int)temperature);
-        lv_label_set_text_fmt(ui_HumidityValue, "%d", (int)humidity);
+        if (reading.valid)
+        {
+            lv_label_set_text_fmt(ui_Temperature, "%d", (int)lroundf(reading.temperatureF));
+            lv_label_set_text_fmt(ui_HumidityValue, "%d", (int)lroundf(reading.humidity));
+        }
+        else
+        {
+            lv_label_set_text(ui_Temperature, "--");
+            lv_label_set_text(ui_HumidityValue, "--");
+        }
+
+        if (heatOn)
+        {
+            lv_obj_add_flag(ui_Flame, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_remove_flag(ui_FlameOn, LV_OBJ_FLAG_HIDDEN);
+        }
+        else
+        {
+            lv_obj_add_flag(ui_FlameOn, LV_OBJ_FLAG_HIDDEN);
+            lv_obj_remove_flag(ui_Flame, LV_OBJ_FLAG_HIDDEN);
+        }
+        ui_object_set_themeable_style_property(ui_Heating, LV_PART_MAIN | LV_STATE_DEFAULT, LV_STYLE_TEXT_COLOR,
+                                               heatOn ? _ui_theme_color_PrimaryText : _ui_theme_color_PrimaryDisabled);
+        ui_object_set_themeable_style_property(ui_Heating, LV_PART_MAIN | LV_STATE_DEFAULT, LV_STYLE_TEXT_OPA,
+                                               heatOn ? _ui_theme_alpha_PrimaryText : _ui_theme_alpha_PrimaryDisabled);
 
         DeviceConfig *config = currentDeviceConfig();
+        lv_opa_t setTempOpacity = config->heatEnabled ? LV_OPA_COVER : LV_OPA_30;
         lv_label_set_text_fmt(ui_SetTemperature, "%i", config->setTemp);
-        lv_obj_set_style_opa(ui_UpArrow, config->heatEnabled ? LV_OPA_COVER : LV_OPA_30, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_opa(ui_UpDivider, config->heatEnabled ? LV_OPA_COVER : LV_OPA_30, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_opa(ui_SetTemperature, config->heatEnabled ? LV_OPA_COVER : LV_OPA_30, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_opa(ui_SetTemperature_F, config->heatEnabled ? LV_OPA_COVER : LV_OPA_30, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_opa(ui_DownDivider, config->heatEnabled ? LV_OPA_COVER : LV_OPA_30, LV_PART_MAIN | LV_STATE_DEFAULT);
-        lv_obj_set_style_opa(ui_DownArrow, config->heatEnabled ? LV_OPA_COVER : LV_OPA_30, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_opa(ui_UpArrow, setTempOpacity, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_opa(ui_UpDivider, setTempOpacity, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_opa(ui_SetTemperature, setTempOpacity, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_opa(ui_SetTemperature_F, setTempOpacity, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_opa(ui_DownDivider, setTempOpacity, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_opa(ui_DownArrow, setTempOpacity, LV_PART_MAIN | LV_STATE_DEFAULT);
     }
 
-    if (millis() - lastUIUpdate >= UI_UPDATE_INTERVAL)
+    // LVGL paces its own refresh (LV_DEF_REFR_PERIOD) and touch polling.
+    lv_timer_handler();
+
+    if (!backlightDimmed && lv_display_get_inactive_time(NULL) >= BACKLIGHT_IDLE_MS)
     {
-        lv_task_handler();
-        lastUIUpdate = millis();
+        ledcWrite(BACKLIGHT_PWM_CHANNEL, BACKLIGHT_DIM_BRIGHTNESS);
+        backlightDimmed = true;
     }
 }
 #endif
