@@ -10,6 +10,14 @@ Status key: `[ ]` open, `[x]` fixed, `[-]` won't fix / accepted.
 
 ## ERC / DRC summary
 
+Re-run 2026-12-03 after R22-R25 (kicad-cli 10.0.8, same options, on copies):
+- ERC: 0 violations.
+- DRC: 0 errors, 0 unconnected, 0 parity issues. 4 warnings: the 2 U2 antenna-notch
+  `silk_edge_clearance` warnings (benign, as below) and `lib_footprint_mismatch` on U1
+  (bottom thermal vias tented on `B.Mask`, R23) and U2 (ground-pad vias enlarged to
+  0.3 mm drill, commit ec75a5b).
+
+As first run 2026-12-01:
 - ERC: 0 errors, 12 warnings. All 12 are `isolated_pin_label` / `single_global_label`
   on CALL_W, CALL_Y, CALL_G (U2 IO38-40) and W, Y, G (JP5.3-5). See R1.
 - DRC: 0 errors, 0 unconnected. 2 `silk_edge_clearance` warnings: U2 silkscreen at the
@@ -23,7 +31,7 @@ Status key: `[ ]` open, `[x]` fixed, `[-]` won't fix / accepted.
 wires deleted; no-connects on U2 IO38-40 and JP5.3-5 (ERC now 0 errors, 0 warnings).
 Board: those pads moved to the `unconnected-(...)` nets, top "W Y G" labels and the
 HEAT/COOL/FAN rows of the bottom wire chart deleted (MILLIVOLT row moved up). bom.csv,
-TODO.txt and CLAUDE.md updated.
+TODO.txt and CLAUDE.md (now AGENTS.md) updated.
 
 Original finding:
 U8-U10 (AQY212GHAZ), D3-D5 (SMAJ40CA), LED4-6 and R14-R22 were removed from the
@@ -110,7 +118,7 @@ The +3V3 feed to JP4/JP7 (143.6, 77.6) -> (140.2, 81.0) runs parallel to the C t
 
 ### [x] R6. HEAT via in U7's isolation gap
 **Resolved 2026-12-01.** The AA28F datasheet (Toward 28 Series, p.134) gives only the land
-pattern and 3750 Vrms I/O rating; it has no keepout between the pad rows, so the CLAUDE.md
+pattern and 3750 Vrms I/O rating; it has no keepout between the pad rows, so the AGENTS.md
 rule is a project convention. HEAT was rerouted anyway: via moved to (181.2, 106.0) below
 the LED-side row, bottom run U2 via (201, 99) -> y 106. Removed a 0.05 mm bottom stub at
 the new via. The bottom HEAT run along y 106 adds a cut to the GND pour (see R3). C2's
@@ -192,10 +200,17 @@ IPC-2221B B2 (external, uncoated) asks 0.6 mm for 31-50 V; the rail can see 64.5
 D2 clamp, and TH/TH_TP sit ~40 V from board GND when C is earth-bonded. Add a "24VAC" net
 class (0.5-0.6 mm clearance) for C, R, Net-(D1-Pad4), Net-(D1-+), TH, TH_TP and refill.
 
-### [~] R10. Display stack height not checked against tall parts
-**Deferred 2026-12-01** until the LCD is measured (enclosure NOTES.md item 3). BOM C13 note
-now asks for a part number with stated height checked against the ~11 mm display gap.
+### [x] R10. Display stack height not checked against tall parts
+**Resolved 2026-12-03** (from `../enclosure/NOTES.md`, LCD mechanical model in `../lcd/`, and R22).
+JP5 is now the On Shore OSTTE080104 (8.4 mm) instead of the WAGO 250-208, and C13 is now
+Rubycon `63ZLJ100M8X11.5` (100 uF 63 V, Ø8.0 x 11.5 mm, 8.5 mm max) laid horizontally (+Y)
+instead of an upright 220 uF 63 V Ø10 mm can (16-20 mm tall in reality). With the LCD
+seated by the Top's posts (11.335 mm above PCB top), LCD PCB clearance is 3.3 mm nominal
+(2.8 mm min) to C13 (1.8 mm nominal to the LCD's back-side XPT2046 IC), 2.9 mm to the
+OSTTE and 2.8 mm to the 1x4 serial header; JP4 socket 8.6 mm, buttons 7.8 mm, F1 2.69 mm.
+The LCD module's SD socket must still be removed (it hits JP5).
 
+Original finding (deferred 2026-12-01 until the LCD was measured):
 Enclosure NOTES.md open item 3: the LCD is not measured yet. The display sits ~11 mm above
 the board (8.6 mm socket + module header) and spans x ~112-209.5. JP5 (WAGO 250-208) is
 13.2 mm tall at y 76-86. C13 is a generic 10 mm 3D model (~10 mm tall); a real 220 uF
@@ -284,12 +299,37 @@ at the inlet, not touchable; module has its own 10k pull-ups.
 SCL/SDA go off-board on a cable to the enclosure edge with no ESD or series resistance.
 Optional: 33-100 ohm series resistors and/or a low-capacitance ESD array at JP7.
 
-### [~] R20. Firmware not ported to this board
-**Tracked 2026-12-01** in TODO.txt firmware items; out of scope for the hardware review.
+### [x] R20. Firmware not ported to this board
+**Resolved 2026-12-03 (firmware side).** `firmware/` now targets the ESP32-S3 N16R8 with the
+schematic's pin map, SHT45, active-high LED and backlight PWM, heat control on IO41 and a task
+watchdog. Builds; not yet run on hardware.
 
 `firmware/` targets `esp32dev` with the old pin map: RELAY_PIN 14 (now SCL), touch
 23/19/18/4, backlight 27, `LED_ON LOW` (LED1 on IO2 is now active-high), DHT sensor.
 Tracked by the TODO firmware items; listed so the first flash isn't a surprise.
+
+### [x] R22. C13 220 uF 63 V radial height vs LCD clearance (2026-12-03)
+**Resolved 2026-12-03.** Real 220 uF 63 V Ø10 mm radial electrolytics are 16-20 mm tall
+(KiCad's generic 3D model was 10.1 mm), colliding with the 11.335 mm LCD, and folding a
+Ø10 mm can flat interfered with D2 or the LCD's back-side XPT2046 IC. Changed C13 to
+Rubycon `63ZLJ100M8X11.5` (100 uF 63 V, 79 V surge, 8000 h @ 105 C, 500 mA @ 120 Hz,
+Ø8.0 x 11.5 mm, P=3.50 mm; matches TI LMR36510 §8.4 20-100 uF recommendation) using custom
+footprint `Thermostat Millivolt:Rubycon_ZLJ_D8.0mm_L11.5mm_P3.50mm_Horizontal` + 3D model,
+placed at (129.0, 64.5) folding South (+Y) into the open channel for 3.3 mm nominal
+(2.8 mm min) clearance to the LCD PCB.
+
+### [x] R23. U1 thermal-via bottom tenting for stencil reflow (2026-12-03)
+**Resolved 2026-12-03.** Removed `B.Mask` from U1's six 0.33 mm thermal-via pads (matching
+U2) so PCBWay tents the bottom openings and solder paste does not wick through during
+3D-stencil reflow.
+
+### [x] R24. Missing CS and RESET silkscreen labels on JP4 (2026-12-03)
+**Resolved 2026-12-03.** Restored `CS` (116.49, 77.425) and `RESET` (116.49, 79.965) on
+`F.SilkS` beside JP4 pins 3 and 4.
+
+### [x] R25. C5 / C10 DC-bias voltage rating in BOM (2026-12-03)
+**Resolved 2026-12-03.** Upgraded C5 and C10 in `bom.csv` from 10 V to 25 V X7R 1206
+(matching TI Fig 8-22) for higher effective output capacitance at 3.3 V.
 
 ## Trace widths
 
@@ -327,7 +367,9 @@ Tracked by the TODO firmware items; listed so the first flash isn't a surprise.
   antenna keepout rule area (x >= 210.5, y 64-112, both layers) in the footprint, with
   the antenna over the edge notch.
 - JP4.9 (SDO) unconnected; touch and TFT share SCK/MOSI, MISO is touch T_DO only.
-- JP5 WAGO 250-208: 1.1 mm drill matches WAGO (1.1 +0.1), 3.5 mm staggered pitch.
+- JP5 On Shore OSTTE080104 (`Thermostat Millivolt:OnShore_OSTTE080104_1x08_P3.50mm_Horizontal`):
+  1.1 mm drill, 2.0 mm pads, 3.5 mm pitch in one row match the OSTTE datasheet PCB layout
+  (Ø1.10 holes for Ø0.90 pins, 3.5 mm pitch). Checked 2026-12-03.
 - C13 polarity: "+" at the square pad, filled silk half on the negative side.
 - No acute-angle (< 90 deg) trace corners other than the chads in R7; GND pour is one
   connected piece (islands removed).

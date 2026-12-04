@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with the hardware in this `pcb/` directory.
+Guidance for coding agents working with the hardware in this `pcb/` directory.
 
 ## What this is
 
@@ -20,14 +20,14 @@ Generated, local and backup files are ignored by `pcb/.gitignore` (`fp-info-cach
 
 ## Working with the project
 
-- There are no build, lint or test commands. Validation is KiCad's ERC (schematic) and DRC (board). The `mcp__kicad__*` tools (`run_erc`, `run_drc`, `list_schematic_components`, `export_bom`, and others) or `kicad-cli` can run these.
+- There are no build, lint or test commands. Validation is KiCad's ERC (schematic) and DRC (board). Run them with a KiCad MCP server (e.g. its `run_erc` / `run_drc` tools), if your agent has one, or with `kicad-cli`.
 - KiCad holds `~*.lck` files while the project is open in the GUI. Editing the `.kicad_sch` on disk while KiCad has it open risks overwriting or conflicting. Check with the user, or use the reload tools afterward.
 - ERC is clean, with `four_way_junction` enabled as a warning. `footprint_filter` stays ignored because JP5 uses a generic `Conn_01x08` symbol with TerminalBlock footprints.
 
 ## Design constraints that cross files
 
 - 24VAC enters on JP5 (On Shore OSTTE080104 screw terminal, standard thermostat wiring): JP5.1 = C, JP5.2 = R, then W, Y, G on JP5.3-5, JP5.6 spare, millivolt TH/TH_TP on JP5.7-8. It may be a standalone transformer (millivolt furnace) or the furnace's own 24VAC (standard HVAC). Board GND is the bridge DC negative, not C. If C is earth-bonded (common on furnace transformers), board GND swings against earth, so nothing earth-referenced (such as a PC on JP6 USB) may be connected while powered that way.
-- Rail voltages and ratings drive several parts together. Rectified 24VAC peaks at about 40V (26-30VAC unloaded). C8 and C12 are 100V, the TVS D2 (SMC50J48A) clamps at 61.7-64.5V, under U1's 65V rating, and C13 is 63V with a surge rating of at least 72V. Re-check all of these together when changing any one.
+- Rail voltages and ratings drive several parts together. Rectified 24VAC peaks at about 40V (26-30VAC unloaded). C8 and C12 are 100V, the TVS D2 (SMC50J48A) clamps at 61.7-64.5V, under U1's 65V rating, and C13 (Rubycon 63ZLJ100M8X11.5, 100uF 63V, 79V surge, 8x11.5mm laid horizontally +Y) clears the LCD by 3.3mm. Re-check all of these together when changing any one.
 - Net class `24VAC` (0.6 mm clearance, in the `.kicad_pro`) covers C, R, Net-(D1-Pad4), Net-(D1-+), TH and TH_TP by name pattern; renaming those nets drops them out of it. `Thermostat Millivolt.kicad_dru` exempts only U1's own pad-to-pad gaps (VIN to its GND pad). Write units (`0.2mm`) in rules there.
 - U7 (AA28F SSR) is wired as hookup "A": TH (JP5.7) is pin 6, TH_TP (JP5.8) is pin 4, and pin 5 is no-connect. Its footprint is the project's `Toward_AA28F_SMD-6`, built to the datasheet land pattern. KiCad's SMDIP-6 does not match. Keep copper out between its pad rows.
 - JP5.3-5 (W/Y/G) are unconnected terminals and IO38-40 are spare. The PhotoMOS W/Y/G stage was removed (millivolt only); it is in git history (commit e9b073a) if it is ever needed again.

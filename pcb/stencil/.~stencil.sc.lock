@@ -1,0 +1,10 @@
+{
+  "host": "astraeus",
+  "user": "john",
+  "app": "0.53.0",
+  "pid": 28852,
+  "opened": 1796268969,
+  "refreshed": 1796331112,
+  "process_started": 1796268488,
+  "process_exe": "solidcraft"
+}

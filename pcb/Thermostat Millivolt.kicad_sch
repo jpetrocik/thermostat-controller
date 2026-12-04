@@ -11746,7 +11746,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "220uF"
+		(property "Value" "100uF"
 			(at 59.055 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11757,7 +11757,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
+		(property "Footprint" "Thermostat Millivolt:Rubycon_ZLJ_D8.0mm_L11.5mm_P3.50mm_Horizontal"
 			(at 59.385 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -11768,7 +11768,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "Datasheets/ZLJ.pdf"
 			(at 58.42 36.83 0)
 			(hide yes)
 			(show_name no)
