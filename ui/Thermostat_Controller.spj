@@ -1,17 +1,12 @@
 {
   "root": {
     "guid": "GUID22971874-469952S2244279",
-    "deepid": 0,
     "children": [
       {
         "guid": "GUID82927259-469953S3474279",
-        "deepid": -1120642145,
         "children": [
           {
             "guid": "GUID85422981-365538S5884287",
-            "deepid": 1033825691,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -67,6 +62,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_LEFT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -163,18 +163,14 @@
                 "childs": [],
                 "nid": 1070,
                 "strtype": "IMAGE/Style_main",
-                "strval": "lv.PART.MAIN, Rectangle, Image, Transform",
+                "strval": "lv.PART.MAIN, Rectangle, Image, Transform, Pad",
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "IMAGE",
-            "tree_closed": true
+            "saved_objtypeKey": "IMAGE"
           },
           {
             "guid": "GUID41960991-469958S614279",
-            "deepid": -109197004,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -230,6 +226,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_RIGHT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -333,14 +334,10 @@
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "LABEL",
-            "tree_closed": true
+            "saved_objtypeKey": "LABEL"
           },
           {
             "guid": "GUID15535874-469983S7624279",
-            "deepid": -69589628,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -396,6 +393,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -499,14 +501,10 @@
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "LABEL",
-            "tree_closed": true
+            "saved_objtypeKey": "LABEL"
           },
           {
             "guid": "GUID90632909-214741S180824293",
-            "deepid": -744628311,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -562,6 +560,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_RIGHT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -665,14 +668,10 @@
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "LABEL",
-            "tree_closed": true
+            "saved_objtypeKey": "LABEL"
           },
           {
             "guid": "GUID75880343-469960S5014279",
-            "deepid": -744628311,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -728,6 +727,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_RIGHT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -831,14 +835,10 @@
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "LABEL",
-            "tree_closed": true
+            "saved_objtypeKey": "LABEL"
           },
           {
             "guid": "GUID77027206-469962S7204279",
-            "deepid": -795426484,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -894,6 +894,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -997,14 +1002,10 @@
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "LABEL",
-            "tree_closed": true
+            "saved_objtypeKey": "LABEL"
           },
           {
             "guid": "GUID75012134-469968S3034279",
-            "deepid": -1669568236,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -1060,6 +1061,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -1164,18 +1170,14 @@
                 "childs": [],
                 "nid": 1060,
                 "strtype": "IMAGE/Style_main",
-                "strval": "lv.PART.MAIN, Rectangle, Image, Transform",
+                "strval": "lv.PART.MAIN, Rectangle, Image, Transform, Pad",
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "IMAGE",
-            "tree_closed": true
+            "saved_objtypeKey": "IMAGE"
           },
           {
             "guid": "GUID46518927-469970S5564279",
-            "deepid": -156574442,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -1231,6 +1233,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -1351,14 +1358,10 @@
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "PANEL",
-            "tree_closed": true
+            "saved_objtypeKey": "PANEL"
           },
           {
             "guid": "GUID35034923-903678S362414279",
-            "deepid": 1410465968,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -1414,6 +1417,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -1514,18 +1522,14 @@
                 "childs": [],
                 "nid": 1060,
                 "strtype": "IMAGE/Style_main",
-                "strval": "lv.PART.MAIN, Rectangle, Image, Transform",
+                "strval": "lv.PART.MAIN, Rectangle, Image, Transform, Pad",
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "IMAGE",
-            "tree_closed": true
+            "saved_objtypeKey": "IMAGE"
           },
           {
             "guid": "GUID48821744-469980S389664279",
-            "deepid": -530782901,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -1581,6 +1585,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -1679,9 +1688,6 @@
           },
           {
             "guid": "GUID37921047-469972S4134279",
-            "deepid": -557439941,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -1737,6 +1743,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -1844,9 +1855,6 @@
           },
           {
             "guid": "GUID18118986-469985S2184279",
-            "deepid": -69589628,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -1902,6 +1910,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -2005,14 +2018,10 @@
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "LABEL",
-            "tree_closed": true
+            "saved_objtypeKey": "LABEL"
           },
           {
             "guid": "GUID87990902-469982S154279",
-            "deepid": -530782901,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -2068,6 +2077,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -2166,9 +2180,6 @@
           },
           {
             "guid": "GUID78045063-469978S7204279",
-            "deepid": 928037150,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -2224,6 +2235,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -2324,18 +2340,14 @@
                 "childs": [],
                 "nid": 1060,
                 "strtype": "IMAGE/Style_main",
-                "strval": "lv.PART.MAIN, Rectangle, Image, Transform",
+                "strval": "lv.PART.MAIN, Rectangle, Image, Transform, Pad",
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "IMAGE",
-            "tree_closed": true
+            "saved_objtypeKey": "IMAGE"
           },
           {
             "guid": "GUID57243860-52881S4834279",
-            "deepid": -1739419759,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -2391,6 +2403,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_RIGHT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -2494,18 +2511,14 @@
                 "childs": [],
                 "nid": 1060,
                 "strtype": "IMAGE/Style_main",
-                "strval": "lv.PART.MAIN, Rectangle, Image, Transform",
+                "strval": "lv.PART.MAIN, Rectangle, Image, Transform, Pad",
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "IMAGE",
-            "tree_closed": true
+            "saved_objtypeKey": "IMAGE"
           },
           {
             "guid": "GUID97762030-52883S585834279",
-            "deepid": 1943441926,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -2561,6 +2574,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_RIGHT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -2669,18 +2687,14 @@
                 "childs": [],
                 "nid": 1060,
                 "strtype": "IMAGE/Style_main",
-                "strval": "lv.PART.MAIN, Rectangle, Image, Transform",
+                "strval": "lv.PART.MAIN, Rectangle, Image, Transform, Pad",
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "IMAGE",
-            "tree_closed": true
+            "saved_objtypeKey": "IMAGE"
           },
           {
             "guid": "GUID11767191-52885S2924279",
-            "deepid": 996956010,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -2736,6 +2750,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -2843,7 +2862,7 @@
                 "childs": [],
                 "nid": 1060,
                 "strtype": "IMAGE/Style_main",
-                "strval": "lv.PART.MAIN, Rectangle, Image, Transform",
+                "strval": "lv.PART.MAIN, Rectangle, Image, Transform, Pad",
                 "InheritedType": 11
               }
             ],
@@ -2851,9 +2870,6 @@
           },
           {
             "guid": "GUID20653645-736253S8994286",
-            "deepid": -1703036766,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -2909,6 +2925,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -3234,14 +3255,10 @@
                 "InheritedType": 4
               }
             ],
-            "saved_objtypeKey": "CONTAINER",
-            "tree_closed": true
+            "saved_objtypeKey": "CONTAINER"
           },
           {
             "guid": "GUID69033813-736255S368104286",
-            "deepid": -1703036766,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -3297,6 +3314,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -3626,9 +3648,6 @@
           },
           {
             "guid": "GUID60588306-844807S8204287",
-            "deepid": 2089772786,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -3684,6 +3703,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_LEFT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -3869,8 +3893,6 @@
         "isPage": true,
         "editor_posx": 600,
         "editor_posy": -600,
-        "dont_export": false,
-        "locked": false,
         "properties": [
           {
             "nid": 10,
@@ -4004,13 +4026,9 @@
       },
       {
         "guid": "GUID36516069-365540S5554287",
-        "deepid": -38844061,
         "children": [
           {
             "guid": "GUID7436475-365552S3624287",
-            "deepid": 664673276,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -4066,6 +4084,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -4173,9 +4196,6 @@
           },
           {
             "guid": "GUID28437684-365544S168954287",
-            "deepid": 1947176622,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -4231,6 +4251,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_LEFT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -4308,12 +4333,12 @@
                       {
                         "nid": 10410,
                         "strtype": "_style/Text_Color",
-                        "strval": "SecondaryText",
-                        "integer": 1000664,
+                        "strval": "PrimaryText",
+                        "integer": 1000206,
                         "intarray": [
-                          159,
-                          186,
-                          207,
+                          200,
+                          232,
+                          245,
                           255
                         ],
                         "InheritedType": 7
@@ -4334,14 +4359,10 @@
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "LABEL",
-            "tree_closed": true
+            "saved_objtypeKey": "LABEL"
           },
           {
             "guid": "GUID39190133-365542S6764287",
-            "deepid": -476384276,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -4397,6 +4418,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_RIGHT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -4462,9 +4488,9 @@
                         "strval": "Border",
                         "integer": 1000666,
                         "intarray": [
-                          79,
-                          109,
-                          122,
+                          61,
+                          67,
+                          74,
                           255
                         ],
                         "InheritedType": 7
@@ -4489,12 +4515,12 @@
                       {
                         "nid": 10520,
                         "strtype": "_style/Bg_Color",
-                        "strval": "PrimaryAccent",
+                        "strval": "PrimaryAction",
                         "integer": 1000665,
                         "intarray": [
-                          0,
-                          201,
-                          167,
+                          10,
+                          132,
+                          255,
                           255
                         ],
                         "InheritedType": 7
@@ -4574,14 +4600,10 @@
                 "InheritedType": 4
               }
             ],
-            "saved_objtypeKey": "SWITCH",
-            "tree_closed": true
+            "saved_objtypeKey": "SWITCH"
           },
           {
             "guid": "GUID83022554-365550S2164287",
-            "deepid": -257619049,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -4637,6 +4659,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_LEFT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -4714,12 +4741,12 @@
                       {
                         "nid": 10410,
                         "strtype": "_style/Text_Color",
-                        "strval": "SecondaryText",
-                        "integer": 1000664,
+                        "strval": "PrimaryText",
+                        "integer": 1000206,
                         "intarray": [
-                          159,
-                          186,
-                          207,
+                          200,
+                          232,
+                          245,
                           255
                         ],
                         "InheritedType": 7
@@ -4744,9 +4771,6 @@
           },
           {
             "guid": "GUID92988761-365548S538684287",
-            "deepid": 994894993,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -4802,6 +4826,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_RIGHT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -4910,12 +4939,12 @@
                       {
                         "nid": 10520,
                         "strtype": "_style/Bg_Color",
-                        "strval": "PrimaryAccent",
+                        "strval": "PrimaryAction",
                         "integer": 1000665,
                         "intarray": [
-                          0,
-                          201,
-                          167,
+                          10,
+                          132,
+                          255,
                           255
                         ],
                         "InheritedType": 7
@@ -5042,14 +5071,10 @@
                 "InheritedType": 4
               }
             ],
-            "saved_objtypeKey": "DROPDOWN",
-            "tree_closed": true
+            "saved_objtypeKey": "DROPDOWN"
           },
           {
             "guid": "GUID29324054-365554S5554287",
-            "deepid": -257619049,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -5105,6 +5130,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_LEFT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -5182,12 +5212,12 @@
                       {
                         "nid": 10410,
                         "strtype": "_style/Text_Color",
-                        "strval": "SecondaryText",
-                        "integer": 1000664,
+                        "strval": "PrimaryText",
+                        "integer": 1000206,
                         "intarray": [
-                          159,
-                          186,
-                          207,
+                          200,
+                          232,
+                          245,
                           255
                         ],
                         "InheritedType": 7
@@ -5208,14 +5238,10 @@
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "LABEL",
-            "tree_closed": true
+            "saved_objtypeKey": "LABEL"
           },
           {
             "guid": "GUID24820643-365555S514554287",
-            "deepid": -257619049,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -5271,6 +5297,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_RIGHT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -5348,12 +5379,12 @@
                       {
                         "nid": 10410,
                         "strtype": "_style/Text_Color",
-                        "strval": "SecondaryText",
-                        "integer": 1000664,
+                        "strval": "PrimaryText",
+                        "integer": 1000206,
                         "intarray": [
-                          159,
-                          186,
-                          207,
+                          200,
+                          232,
+                          245,
                           255
                         ],
                         "InheritedType": 7
@@ -5374,14 +5405,10 @@
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "LABEL",
-            "tree_closed": true
+            "saved_objtypeKey": "LABEL"
           },
           {
             "guid": "GUID23372974-365566S100974287",
-            "deepid": 1998012846,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -5437,6 +5464,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -5509,10 +5541,12 @@
                       {
                         "nid": 10520,
                         "strtype": "_style/Bg_Color",
+                        "strval": "PrimaryAction",
+                        "integer": 1000665,
                         "intarray": [
-                          0,
-                          191,
-                          165,
+                          10,
+                          132,
+                          255,
                           255
                         ],
                         "InheritedType": 7
@@ -5603,14 +5637,10 @@
                 "InheritedType": 4
               }
             ],
-            "saved_objtypeKey": "BUTTON",
-            "tree_closed": true
+            "saved_objtypeKey": "BUTTON"
           },
           {
             "guid": "GUID57886180-365568S9164287",
-            "deepid": 530331143,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -5666,6 +5696,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "CENTER",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -5773,9 +5808,6 @@
           },
           {
             "guid": "GUID22824166-844811S391014287",
-            "deepid": -1873490813,
-            "dont_export": false,
-            "locked": false,
             "properties": [
               {
                 "nid": 10,
@@ -5831,6 +5863,11 @@
                 "strtype": "OBJECT/Align",
                 "strval": "TOP_RIGHT",
                 "InheritedType": 3
+              },
+              {
+                "nid": 75,
+                "strtype": "OBJECT/Extend_click_area",
+                "InheritedType": 6
               },
               {
                 "nid": 90,
@@ -5940,15 +5977,12 @@
                 "InheritedType": 11
               }
             ],
-            "saved_objtypeKey": "LABEL",
-            "tree_closed": true
+            "saved_objtypeKey": "LABEL"
           }
         ],
         "isPage": true,
         "editor_posx": 1200,
         "editor_posy": -600,
-        "dont_export": false,
-        "locked": false,
         "properties": [
           {
             "nid": 10,
@@ -6078,8 +6112,6 @@
         "saved_objtypeKey": "SCREEN"
       }
     ],
-    "dont_export": false,
-    "locked": false,
     "properties": [
       {
         "nid": 1000205,
@@ -6092,6 +6124,7 @@
   },
   "animations": [],
   "selected_theme": "Default",
+  "selected_screen": "GUID82927259-469953S3474279",
   "info": {
     "name": "SquareLine_Project.spj",
     "depth": 1,
@@ -6101,39 +6134,36 @@
     "offset_x": 0,
     "offset_y": 0,
     "shape": "RECTANGLE",
+    "pixel_aspect": 0.0,
     "multilang": "DISABLE",
     "description": "",
     "board": "Arduino with TFT_eSPI",
     "board_version": "v2.0.0",
-    "editor_version": "1.5.3",
+    "editor_version": "1.6.3",
     "image": "",
     "export_temp_image": false,
     "force_export_images": false,
     "flat_export": true,
+    "optimize_image_formats": true,
+    "optimize_image_formats_initialized": true,
     "advanced_alpha": false,
     "pointfilter": false,
     "theme_simplified": true,
     "theme_dark": false,
     "theme_color1": 5,
     "theme_color2": 0,
-    "uiExportFolderPath": "/home/john/Development/personal/thermostat-controller/firmware/src/ui",
-    "projectExportFolderPath": "/home/john/Development/personal/thermostat-controller/firmware/src",
     "custom_variable_prefix": "uic",
-    "backup_cnt": 26,
+    "separate_screen_save": false,
+    "hierarchy_state_save": false,
+    "reverse_event_order": false,
+    "backup_cnt": 31,
     "autosave_cnt": 0,
     "group_color_cnt": 0,
+    "imagebytearrayprefix": null,
     "lvgl_version": "9.1.0",
     "callfuncsexport": "CPP_FILE",
     "imageexport": "SOURCE",
     "lvgl_include_path": "",
-    "drive_stdio": "-",
-    "drive_stdio_path": "",
-    "drive_posix": "-",
-    "drive_posix_path": "",
-    "drive_win32": "-",
-    "drive_win32_path": "",
-    "drive_fatfs": "-",
-    "drive_fatfs_path": "",
     "naming": "Name",
     "naming_force_lowercase": false,
     "naming_add_subcomponent": false,

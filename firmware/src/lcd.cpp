@@ -4,8 +4,6 @@
 #include <Arduino.h>
 #include <lvgl.h>
 #include <TFT_eSPI.h>
-#include <esp_attr.h>
-#include <esp_system.h>
 #include "lcd.h"
 #include "ui/ui.h"
 
@@ -77,27 +75,6 @@ static bool hasTouchCalibration(const uint16_t calibration[5])
     return false;
 }
 
-// Set before a software restart to ask the next boot to calibrate touch.
-// RTC_NOINIT memory survives a software restart but not a power cycle.
-static const uint32_t TOUCH_CALIBRATION_REQUEST = 0x7C41B8A5;
-RTC_NOINIT_ATTR static uint32_t touchCalibrationRequest;
-
-void lcd_restartForTouchCalibration()
-{
-    Serial.println("Restarting to calibrate touch");
-    touchCalibrationRequest = TOUCH_CALIBRATION_REQUEST;
-    Serial.flush();
-    ESP.restart();
-}
-
-// Returns true once, on the boot after lcd_restartForTouchCalibration().
-static bool takeTouchCalibrationRequest()
-{
-    bool requested = esp_reset_reason() == ESP_RST_SW && touchCalibrationRequest == TOUCH_CALIBRATION_REQUEST;
-    touchCalibrationRequest = 0;
-    return requested;
-}
-
 static void calibrateTouch(uint16_t calibration[5])
 {
     tft.fillScreen(TFT_BLACK);
@@ -128,7 +105,7 @@ void lcd_setup()
 
     // Runs before the watchdog is armed, with HEAT already off.
     DeviceConfig *config = currentDeviceConfig();
-    if (takeTouchCalibrationRequest() || !hasTouchCalibration(config->touchCalibration))
+    if (!hasTouchCalibration(config->touchCalibration))
     {
         calibrateTouch(config->touchCalibration);
         config->dirty = true;

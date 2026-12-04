@@ -6,7 +6,6 @@
 #include <Arduino.h>
 #include "ui.h"
 #include "configuration.h"
-#include "../lcd.h"
 #include <lvgl.h>
 
 void incrementSetTemp(int8_t delta, lv_obj_t *obj)
@@ -86,11 +85,4 @@ void hytersisValueChanged(lv_event_t *e)
 	DeviceConfig *config = currentDeviceConfig();
 	config->hysteresis = selectedIndex;
 	config->dirty = true;
-}
-
-void calibrateTouchClicked(lv_event_t *e)
-{
-	// Settings changes are saved by the main loop before LVGL runs, so nothing
-	// is pending when this restarts the board.
-	lcd_restartForTouchCalibration();
 }

@@ -146,9 +146,9 @@ I/O AND CONNECTORS
 [ ] Firmware: SPI clock is 27MHz (the old build's value). On the first board,
     raise it toward 40MHz while the display stays clean (datasheet SPI write is
     ~20MHz; these modules usually run 40-60MHz).
-[ ] Firmware: touch calibration runs on first boot and from Settings >
-    Calibrate Touch (see firmware/TODO.md 18); check TFT_ROTATION (1 or 3) puts
-    the image upright.
+[ ] Firmware: touch calibration runs on first boot only (erase flash to redo
+    it, see firmware/TODO.md 18); check TFT_ROTATION (1 or 3) puts the image
+    upright.
 [x] DONE: U2 default is ESP32-S3-WROOM-1-N16R8 (PCB antenna), so no external
     antenna. Fallback if Wi-Fi reach is poor: WROOM-1U-N16R8 on the same
     footprint plus a U.FL antenna.

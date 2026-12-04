@@ -14,9 +14,9 @@ Open, in the suggested order:
 1. **5** – remove the `lib/wifimanager` symlink (unused); restore it with 16.
 2. **13** – flash write on every settings change (minor; may just stay as is).
 3. **16** – Wi-Fi, MQTT, web server, OTA, mDNS (decide whether to port now).
-4. **18a** – add the Calibrate Touch button in SquareLine (owner: John).
-5. First board on hand: **5a** watchdog, **19** SPI clock, **20** orientation, then touch
-   calibration and a few days of heat-cycle logs to tune hysteresis and the minimum times.
+4. First board on hand: **5a** watchdog, **19** SPI clock, **20** orientation, then touch
+   calibration (see 18) and a few days of heat-cycle logs to tune hysteresis and the minimum
+   times.
 
 ## Safety and function
 
@@ -60,7 +60,7 @@ Open, in the suggested order:
 - [ ] **19. Display SPI clock.** Runs at 27 MHz (the old build's value). On the first board,
   raise `SPI_FREQUENCY` in `platformio.ini` toward 40 MHz while the display stays clean.
 - [ ] **20. Screen orientation.** Check the image is upright; if not, change `TFT_ROTATION`
-  in `configuration.h` from 1 to 3 (and recalibrate touch).
+  in `configuration.h` from 1 to 3, then erase flash so touch recalibrates (see 18).
 
 ## Correctness
 
@@ -102,19 +102,13 @@ Open, in the suggested order:
 
 ## Touch
 
-- [~] **18. Touch calibration can't be re-run on the wall.** It ran on first boot or when BOOT
+- [x] **18. Touch calibration can't be re-run on the wall.** It ran on first boot or when BOOT
   was held during a 2 s prompt at every start-up; BOOT is not reachable once mounted.
-  *Done 2026-12-03 (untested):* the BOOT prompt and its 2 s boot delay are gone. First boot (no
-  saved calibration) calibrates automatically with TFT_eSPI's `calibrateTouch()`.
-  `calibrateTouchClicked()` in `src/ui/ui_events.cpp` calls `lcd_restartForTouchCalibration()`,
-  which sets a flag in RTC memory and restarts; the next boot calibrates in `setup()` (before
-  the watchdog is armed, HEAT off) and saves the result. A restart triggers the 5 min minimum
-  off time.
-  - [ ] **18a. Add the button in SquareLine** (`assets/` project): a "Calibrate Touch" button
-    on the Settings screen whose CLICKED event calls the function `calibrateTouchClicked`.
-    Then export over `src/ui/`. Until then nothing calls the handler.
-  - [ ] **18b. Calibration waits forever** for the four corner touches (TFT_eSPI behaviour). If
-    started from the wall and abandoned, the thermostat stays on that screen with the heat off.
-    Accepted for now.
-  - [ ] **18c. Recovery** when touch is too far off to press the button: no trigger yet (BOOT
-    and reset are not reachable on the wall).
+  *Resolved 2026-12-03 (untested):* calibration runs only on first start, when no calibration
+  is saved, using TFT_eSPI's `calibrateTouch()`; the BOOT prompt and its 2 s boot delay are
+  gone. No wall-side recalibration: the touch film is glued to the LCD and the XPT2046 is
+  ratiometric, so a good calibration holds. The cases that need a new one are all bench work:
+  a sloppy first calibration, a replacement display module, or a `TFT_ROTATION` change. For
+  those, erase flash (`pio run -t erase`, then upload); this also resets settings to defaults.
+  Calibrate with a stylus and check the UI responds where touched before mounting.
+  `calibrateTouch()` waits until all four corners are touched; accepted.
